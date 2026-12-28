@@ -1,0 +1,255 @@
+# Chapter 6: Requirements Quality Assurance
+# 第六章：需求质量保证
+
+> Source: Tsui, F., Karam, O., & Bernal, B. (2023). *Essentials of Software Engineering* (5th ed.). Jones & Bartlett Learning.  
+> 来源：Tsui, F., Karam, O., & Bernal, B. (2023).《软件工程基础》（第5版）.
+
+---
+
+## 1. Overview & Objectives | 概述与学习目标
+
+### Lesson Objectives | 学习目标
+- To understand the various techniques for requirements quality assurance (QA):  
+  理解需求质量保证（QA）的各种技术：
+  1. Requirements inspections and reviews.  
+     需求审查与评审。
+  2. Prototyping.  
+     原型法。
+  3. Model validation.  
+     模型验证。
+  4. Acceptance tests.  
+     验收测试。
+
+### Quality Assurance at RE Time | 需求工程阶段的质量保证
+- **Position in RE Process:** Elicitation & Analysis (Chap. 2–3) → Evaluation (Chap. 4) → Specification & Documentation (Chap. 5) → **Quality Assurance (Chap. 6)** → Consolidated Requirements.  
+  **在需求工程流程中的位置：** 获取与分析（第2–3章）→ 评估（第4章）→ 规格说明与文档化（第5章）→ **质量保证（第6章）** → 整合后的需求。
+- Errors and flaws in requirements documents are the **most expensive, numerous, persistent, and dangerous** defects in software engineering.  
+  需求文档中的错误与缺陷是软件工程中**代价最高、数量最多、持续最久且最危险的**。
+- Common defect types include: **omission, contradiction, inadequacy, ambiguity, unmeasurability, noise, overspecification, poor structuring, and opacity**.  
+  常见缺陷类型包括：**遗漏、矛盾、不充分、歧义、不可衡量、冗余噪声、过度规格化、结构不良及不透明性**。
+- **QA Task 1:** Find as many defects as possible in the Requirements Document (RD) through:  
+  **QA 任务 1：** 通过以下方式在需求文档（RD）中尽可能多地发现缺陷：
+  - **Validation:** Checking the adequacy of RD items with respect to real user needs.  
+    **确认（Validation）：** 检查需求条目是否充分满足用户的真实需求。
+  - **Verification:** Checking the completeness and consistency of RD items.  
+    **验证（Verification）：** 检查需求条目的完整性与一致性。
+  - **Other Target Qualities:** Checking non-ambiguity, measurability, feasibility, good structure, etc.  
+    **其他目标质量：** 检查无歧义性、可衡量性、可行性、良好结构等。
+- **QA Task 2:** Report defects, analyze their causes, and fix them.  
+  **QA 任务 2：** 报告缺陷、分析成因并加以修复。
+- **Products Resulting from This Phase:** Consolidated RD, acceptance test data, prototype, development plan, and project contract.  
+  **本阶段的产出物：** 整合后的需求文档、验收测试数据、原型、开发计划以及项目合同。
+- This phase complements Chapter 4 (Requirements Evaluation) by performing a later, more accurate analysis along selected options on detailed specifications.  
+  本阶段是对第4章（需求评估）的补充，是在选定方案后针对详细规格说明进行的更精确的后期分析。
+
+---
+
+## 2. Requirements Inspections and Reviews | 需求审查与评审
+
+### Concept & Forms | 基本概念与形式
+- **Core Idea:** Ask selected people to inspect the RD **individually**, then **meet** to agree on a list of problems to be fixed.  
+  **核心思想：** 请选定的人员**独立**审查需求文档，随后**召开会议**就待修复的问题清单达成一致。
+- **Various Forms:**  
+  **常见形式：**
+  - **Walkthroughs:** Informal, internal inspection conducted by project members.  
+    **走查（Walkthroughs）：** 由项目成员进行的内部审查。
+  - **More Structured Inspections:** Involve external reviewers, well-prepared meetings, and formal inspection reports (similar to Fagan inspections for source code; empirical studies confirm they are also effective for requirements).  
+    **结构化审查：** 引入外部评审员、准备充分的会议以及正式审查报告（类似源代码的 Fagan 审查；实证研究表明它对需求同样有效）。
+
+### Structured Inspection-Based QA Process | 结构化审查的 QA 流程
+1. **Planning:** Determine reviewers, timing, scope of meetings, and report format.  
+   **计划阶段：** 确定评审人员、时间安排、会议范围及报告格式。
+2. **Individual Review (Three Modes):**  
+   **个人审查（三种模式）：**
+   - **Free mode:** No directive on where to find what.  
+     **自由模式：** 不提供查找方向或具体指引。
+   - **Checklist-based mode:** Focuses on specific issues, defect types, and RD sections.  
+     **基于检查表模式：** 针对特定问题、缺陷类型和文档章节进行排查。
+   - **Process-based mode (Most Effective):** Assigns a specific role, procedure, defect type, focus, and analysis technique to each reviewer.  
+     **基于流程模式（最有效）：** 为每位评审员分配特定角色、审查流程、目标缺陷类型、关注点及分析技术。
+3. **Review Meeting:** Collect defects, agree on serious ones, analyze causes, make recommendations, and write the report.  
+   **评审会议：** 汇总缺陷、就严重问题达成共识、分析原因、提出改进建议并生成报告。
+4. **Rework:** Revise the RD according to the recommendations.  
+   **返工修订：** 根据评审建议修改需求文档。
+
+### Inspection Guidelines | 审查指南
+- **Inspection Report:** Should be informative, accurate, and constructive (no personal opinions or offending comments); use a lightweight, standard structure with room for free comments.  
+  **审查报告：** 应内容详实、准确且具建设性（不含主观臆断或冒犯性言论）；采用轻量化的标准结构，并留出自由评论空间。
+- **Inspectors:** Should be **independent** from RD authors and representative of all stakeholders with diverse backgrounds.  
+  **评审员：** 应**独立**于需求文档作者，并代表来自不同背景的各类利益相关者。
+- **Timing & Meetings:** Conduct inspections **not too soon and not too late**; shorter, repeated meetings are more effective than one long session.  
+  **时机与会议：** 审查既不能太早也不能太晚；简短、多次重复的会议比冗长的单次会议更有效。
+- **Focus:** Allocate more focus to critical parts—the more defects found in a section, the more scrutiny it requires.  
+  **重点关注：** 对关键部分投入更多精力——某部分发现的缺陷越多，就越需要更严格的审查。
+
+---
+
+### Inspection Checklists | 审查检查表
+- **Aim:** Guide the defect search towards specific issues.  
+  **目的：** 引导评审员有针对性地搜寻特定问题。
+
+#### Four Types of Checklists | 四类检查表
+
+| Checklist Type / 类型 | Description (EN) | 说明 (中文) |
+| :--- | :--- | :--- |
+| **Defect-Driven Checklists**<br>缺陷驱动检查表 | Generic questions structured by defect type (e.g., omissions, ambiguities, overspecification). | 按缺陷类型组织的通用问题清单（如遗漏、歧义、过度规格化等）。 |
+| **Quality-Specific Checklists**<br>质量特定检查表 | Specializes questions to specific NFR categories (safety, security, performance, usability); often based on guidewords and focused on omissions. | 针对特定非功能需求类别（防护性、安全性、性能、易用性）的专用问题；常基于引导词，侧重排查遗漏。 |
+| **Domain-Specific Checklists**<br>领域特定检查表 | Further specialization to specific domain concepts and operations for increased guidance. | 进一步细化到特定领域概念与操作，提供更精准的排查指导。 |
+| **Language-Based Checklists**<br>语言相关检查表 | Specializes checks to specification language constructs; supports **automation** (richer spec languages enable more sophisticated checks). | 针对规格说明语言语法结构的检查表；支持**自动化**（语言越严谨，检查越深入）。 |
+
+#### Samples of Key Checklist Questions | 典型检查项示例
+
+- **Defect-Driven Checklist Highlights | 缺陷驱动检查表要点：**
+  - *Omissions:* Is this precisely defined somewhere? Any hidden assumptions or missing rationale?  
+    *遗漏：* 是否在某处给出了精确定义？是否存在隐含假设或缺失理由？
+  - *Contradictions & Inadequacies:* Is it consistent with objectives/constraints? Does it express what stakeholders really want?  
+    *矛盾与不充分：* 是否与目标/约束一致？是否准确表达了利益相关者的真实需求？
+  - *Ambiguities & Unmeasurability:* Can it be interpreted differently? Is there a fit criterion for this quality requirement?  
+    *歧义与不可衡量：* 是否有多种解读？该质量需求是否有验收标准（Fit Criterion）？
+  - *Noises & Overspecification:* Is it relevant to objectives? Does it force premature design choices?  
+    *噪声与过度规格化：* 是否与系统目标相关？是否过早限定了设计实现方案？
+  - *Unfeasibility & Unintelligibility:* Is it implementable within reasonable time/budget? Is it understandable by all readers?  
+    *不可行与难理解：* 能否在合理时间与预算内实现？所有读者能否看懂？
+  - *Remorse:* Has a concept been used **before** it was defined?  
+    *定义滞后（Remorse）：* 某个概念是否在定义之前就被使用了？
+  - *Poor Structuring, Opacity & Poor Modifiability:* Are requirements mixed with assumptions/domain properties or NFRs? Are hidden interdependencies made visible? Would a change require massive propagation across the RD?  
+    *结构不良、不透明与难修改：* 是否将需求与假设/领域属性混为一谈？相互依赖关系是否清晰可见？一处修改是否会波及文档大面积内容？
+
+- **Quality-Specific Checklist Highlights | 质量特定检查表要点：**
+  - Any unspecified response to out-of-range inputs, or to expected inputs arriving too early, too late, or never?  
+    对越界输入，或过早、过晚、从未到达的预期输入，是否遗漏了响应说明？
+  - Is there a recovery operation for input saturation? Can any output be produced faster than it can be consumed?  
+    输入饱和时是否有恢复机制？是否存在输出速度超过消费速度的情况？
+  - Does every state sequence from a hazardous state lead to a low-risk state? Is there a data consistency check before decisions are made?  
+    从危险状态出发的每个状态序列是否都能导向低风险状态？基于数据做决策前是否有数据一致性检查？
+
+- **Language-Specific Checklist Highlights | 语言特定检查表要点：**
+  - *Statement Templates:* Consistent identifier? Correct category? Measurable fit criterion & protocol? Consistent rationale and priority?  
+    *语句模板：* 标识符是否一致？分类是否正确？验收标准是否可量化？理由与优先级是否一致？
+  - *Formal Specifications (Automatable by tools):*  
+    *形式化规约（可由工具自动检查）：*
+    1. **Syntax checking:** Well-formed according to syntax rules. （**语法检查：** 符合语法规则。）
+    2. **Type checking:** Every variable has a declared type used consistently. （**类型检查：** 变量类型声明与使用一致。）
+    3. **Static semantics checking:** Every variable is declared, initialized, and used within scope. （**静态语义检查：** 变量先声明、有初值且在作用域内使用。）
+    4. **Circularity checking:** No variable is defined in terms of itself. （**循环定义检查：** 不存在变量用自身来定义的情况。）
+    - *Z Schema examples:* Check RHS/LHS type compatibility, preconditions for partial functions, consistency with invariants, exception schemas, and complete case coverage of `OR`-combinations.  
+      *Z 模式检查示例：* 检查等式左右两侧类型兼容性、偏函数的前置条件、与不变量的一致性、异常模式以及 `OR` 组合的完备性。
+  - *Decision Tables (with $N$ binary input conditions):*  
+    *决策表检查（含 $N$ 个二元输入条件）：*
+    - Number of case combinations $< 2^N \Rightarrow$ **missing cases**. （组合数 $< 2^N \Rightarrow$ **存在遗漏情况**。）
+    - Number of case combinations $> 2^N \Rightarrow$ **redundant cases**. （组合数 $> 2^N \Rightarrow$ **存在冗余情况**。）
+
+### Strengths & Limitations of Inspections | 需求审查的优缺点
+- **Strengths:** Often even more effective than code inspections (especially in process-based mode combining multiple checklists); wide applicability across any defect type and specification format.  
+  **优点：** 实践证明甚至比代码审查更有效（尤其是结合多类检查表的流程模式）；适用面广，支持任何缺陷类型与文档格式。
+- **Limitations:** High burden and cost (volume of material, time/cost of external inspectors and meetings); **no guarantee** of catching every important defect.  
+  **缺点：** 过程负担重、成本高（材料庞大、外部评审与会议耗时耗力）；**无法保证**不会漏掉重要缺陷。
+
+---
+
+## 3. Prototyping | 原型法
+
+### Purpose & Concept | 目的与概念
+- It is hard to visualize how a system will function just by reading requirements; **prototypes are validation tools** that make requirements real and let users experience the system.  
+  仅靠阅读需求文档很难想象系统的实际运行效果；**原型是确认工具**，它让需求变得具象，使用户能亲身体验系统。
+- Prototypes validate whether requirements **meet users' needs, are complete, feasible, and clearly communicated**, and confirm a shared understanding among stakeholders.  
+  原型用于确认需求是否**满足用户需要、完整、可行且表达清晰**，并确保各方对需求达成共识。
+- **Trade-off:** Simple paper mock-ups quickly uncover omitted or erroneous requirements; more sophisticated prototypes (e.g., simulations) offer higher precision but require more time to build.  
+  **权衡：** 简单的纸面模型可快速发现遗漏或错误需求；更复杂的原型（如仿真）验证更精确，但构建耗时更长。
+
+### Two Main Types of Prototypes | 两种主要原型类型
+
+| Aspect / 维度 | Mock-up Prototype (Horizontal Prototype) / 模拟原型（水平原型） | Proof-of-Concept Prototype (Vertical Prototype) / 概念验证原型（垂直原型） |
+| :--- | :--- | :--- |
+| **Scope / 范围** | Focuses on a portion of the **user interface** (facades and basic navigation); contains little or no real functionality.<br>聚焦于部分**用户界面**（外观与基本导航），几乎不含真实后端功能。 | Implements a **vertical slice** of functionality from the UI through **all technical service layers**; works like the real system.<br>实现从界面贯通**所有技术服务层**的一条功能切片，运行方式与真实系统一致。 |
+| **Goal / 目标** | Explore specific behaviors and **refine requirements** (e.g., wireframes).<br>探索特定交互行为并**细化需求**（如线框图）。 | Demonstrate **technical feasibility** (architecture, algorithms, DB schema, cloud solution, or critical timing).<br>验证**技术可行性**（架构、算法、数据库模式、云方案或关键时序）。 |
+| **Tools / 构建方式** | Lightweight tools (paper sketches, wireframing tools).<br>轻量级工具（纸笔草图、线框工具）。 | Constructed using **production tools** in a **production-like environment** for meaningful results.<br>必须在**类生产环境**中使用**生产级工具**构建，结果才有参考价值。 |
+
+### Prototyping Evaluation | 原型评估要点
+- Include the right people from **multiple user classes** (both experienced and inexperienced).  
+  邀请来自**多个用户群体**的代表（兼顾熟练用户与新手）。
+- Stress that the prototype addresses **only a portion** of the functionality.  
+  明确强调原型**仅覆盖部分**功能。
+- Create a **non-judgmental environment** and **avoid coaching users** on the "right" way to operate the prototype.  
+  营造**无评判压力的环境**，并**避免指导用户**所谓的“正确操作方式”。
+- **Document what you learn:** Use mock-up findings to refine requirements; for proof-of-concept prototypes, document evaluations, results, and technical decisions.  
+  **记录评估收获：** 用模拟原型的结果完善需求；对概念验证原型，需记录评估过程、结果及技术选型决策。
+- **Key Evaluation Questions:** Does it work as expected? What is missing? Are any error conditions unhandled? Are there unnecessary functions? Is navigation logical and complete? Can multi-step tasks be simplified? Were users ever unsure what to do next?  
+  **常用评估问题：** 功能是否符合预期？遗漏了什么？哪些异常情况未处理？是否有多余功能？导航是否合乎逻辑且完整？繁琐步骤能否简化？用户是否曾不知下一步该做什么？
+
+### Prototyping Risks | 原型法的四大风险
+1. **Pressure to release the prototype:** Stakeholders see a running throwaway prototype and assume the final product is nearly complete.  
+   **被迫直接发布原型的压力：** 利益相关者看到可运行的抛弃型原型，误以为产品已接近完工。
+2. **Distraction by details:** Working with realistic prototypes causes users to obsess over UI cosmetics rather than conceptual requirements.  
+   **被细节分散注意力：** 逼真的界面容易让用户沉迷于视觉细节，忽略了需求阶段最核心的概念性问题。
+3. **Unrealistic performance expectations:** Users infer the final product's performance directly from the prototype.  
+   **不切实际的性能预期：** 用户直接根据原型的速度来推断最终产品的性能表现。
+4. **Investing excessive effort:** Prototyping the entire solution instead of focusing only on the most **uncertain, high-risk, or complex** portions.  
+   **投入过度精力：** 试图为整个系统制作原型，而不是只针对最**不确定、高风险或复杂**的部分。
+
+---
+
+## 4. Model Validation & Verification | 模型验证与确认
+
+- Four types of models created during requirements analysis and specification (Chap. 3 & 5): **Context Models, Interaction Models, Structural Models, and Behavioral Models**.  
+  需求分析与规格说明阶段创建的四类模型：**上下文模型、交互模型、结构模型和行为模型**。
+
+### Verification vs. Validation of Models | 模型的验证 vs. 确认
+- **Verification ("doing the thing right"):** Determines whether you have drawn the requirements models **correctly** (conforming to desirable properties from Chap. 3 & 5).  
+  **验证（把事情做对）：** 判断需求模型**画得是否正确**（是否符合第3、5章规定的建模规范与属性）。
+- **Validation ("doing the right thing"):** Assesses whether you have drawn the **right** requirements models—meaning they **trace back to business objectives**.  
+  **确认（做正确的事情）：** 判断所画的是否是**正确的模型**——即模型能否**追溯并支撑业务目标**。
+  - *Example (Use Case Validation):* Business objective = *"Reduce chemical purchasing expenses by 25% in the first year"* → Aligned Use Case = **"Request a Chemical"** (allows checking and reusing an existing container from the stockroom before ordering from a vendor).  
+    *示例（用例确认）：* 业务目标为“第一年将化学品采购费用降低25%” → 对应“申请化学品”用例（优先提供库存室中已有容器，无库存时再向供应商订购）。
+
+### Model Verification: Intra- and Inter-Diagram Checks | 模型验证：图内与图间检查
+- These checks can be **automated by tools**:  
+  以下检查均可由**工具自动执行**：
+  - **Intra-diagram checks (within a single diagram) | 图内检查（单图内部）：**
+    - Any irrelevant external entity in a Context Diagram?  
+      上下文图中是否存在与系统无关的外部实体？
+    - Any relationship in an ER Diagram or Class Diagram with inadequate multiplicities?  
+      ER 图或类图中的关系是否存在不恰当的多重性？
+    - Any Use Case Diagram with inadequate `<<include>>` or `<<extend>>` relationships?  
+      用例图中是否存在使用不当的 `<<include>>` 或 `<<extend>>` 关系？
+    - Does a State Diagram have multiple initial states?  
+      状态图是否错误地存在多个初始状态？
+  - **Inter-diagram checks (across different diagrams) | 图间检查（跨图一致性）：**
+    - Any input/output data flow in lower-level DFDs not found in the level-0 DFD (Context Diagram)?  
+      底层 DFD 中的输入/输出数据流是否在 0 层 DFD（上下文图）中缺失？
+    - Is every data item in a DFD declared in the ERD?  
+      DFD 中的每项数据是否都在 ER 图中声明？
+    - Is every object message in a Sequence Diagram declared as an operation in the respective class of the Class Diagram?  
+      顺序图中的每条对象消息是否在类图对应的类中进行了声明？
+
+---
+
+## 5. Acceptance Tests | 验收测试
+
+### Concept & Early Value | 概念与早期价值
+- **Acceptance Testing:** Customers assess whether a system satisfies its predefined **acceptance criteria**—both meeting documented requirements and being **fit for use** in the operating environment.  
+  **验收测试：** 客户评估系统是否满足预定义的**验收标准**——既符合文档化需求，又**适用于实际运行环境**。
+- **Early Defect Filtering:** Having users devise acceptance tests early in development helps the team filter out requirement defects much sooner.  
+  **及早过滤缺陷：** 让用户在早期参与编写验收测试，能帮助团队更早发现并清除需求中的缺陷。
+
+### Defining Acceptance Criteria | 定义验收标准
+- Prioritize the **most commonly performed and most important usage scenarios**: focus on **normal flows** of use cases and their corresponding **exceptions**, devoting less attention to rarely used alternative flows.  
+  优先覆盖**最常用且最重要的使用场景**：重点测试用例的**正常流程**及其对应的**异常流程**，对极少使用的备选流程投入较少精力。
+- Acceptance criteria can also cover:  
+  验收标准还可涵盖以下维度：
+  1. Specific high-priority functionality that must be present.  
+     必须具备的特定高优先级功能。
+  2. Essential non-functional criteria or quality metrics that must be satisfied.  
+     必须满足的关键非功能标准或质量指标。
+  3. Remaining open issues and defects.  
+     遗留的未决问题与缺陷限制。
+  4. Specific legal, regulatory, or contractual conditions.  
+     特定的法律、法规或合同条款。
+  5. Supporting transition, infrastructure, or other project (not product) requirements.  
+     支持上线切换、基础设施或其他项目级（非产品级）需求。
+
+### Strengths & Limitations | 优缺点总结
+- **Strength:** Writing acceptance tests guides users to think concretely about how the system will behave after implementation.  
+  **优点：** 编写验收测试能引导用户具体思考系统实现后的实际行为。
+- **Limitation (if relying ONLY on acceptance tests):** Requirements end up existing **only in people's minds**; without documenting and cross-checking alternate views (user requirements, functional requirements, analysis models, and tests), teams miss opportunities to catch **errors, inconsistencies, and gaps**.  
+  **局限性（若仅编写验收测试）：** 需求只会停留在**人们的脑海里**；若不编写并交叉比对多种需求视图（用户需求、功能需求、分析模型与测试），就会错失发现**错误、不一致与遗漏**的机会。
