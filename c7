@@ -1,0 +1,237 @@
+# Chapter 7: Requirements Evolution & Management
+# 第七章：需求演化与管理
+
+> Source: Tsui, F., Karam, O., & Bernal, B. (2023). *Essentials of Software Engineering* (5th ed.). Jones & Bartlett Learning.  
+> 来源：Tsui, F., Karam, O., & Bernal, B. (2023).《软件工程基础》（第5版）.
+
+---
+
+## 1. Overview & Objectives | 概述与学习目标
+
+### Lesson Objectives | 学习目标
+- To understand change management and the impacts of requirements changes.  
+  理解变更管理以及需求变更带来的影响。
+- To explain the concept of traceability management and evaluate the use of traceability.  
+  解释可追溯性管理（Traceability Management）的概念，并评估可追溯性的应用价值。
+- To understand measurement metrics and tool support for requirements management.  
+  理解需求管理的度量指标与工具支持。
+
+### Position in the RE Process | 在需求工程流程中的位置
+- **RE Lifecycle:** RE Products & Processes (Chap. 1) → Elicitation & Analysis (Chap. 2–3) → Evaluation (Chap. 4) → Specification & Documentation (Chap. 5) → Quality Assurance (Chap. 6) → **Requirements Evolution & Management (Chap. 7)**.  
+  **需求工程生命周期：** 产物与流程（第1章）→ 获取与分析（第2–3章）→ 评估（第4章）→ 规格说明与文档化（第5章）→ 质量保证（第6章）→ **需求演化与管理（第7章）**。
+
+---
+
+## 2. Change Management | 变更管理
+
+### Why Do Requirements Change? | 需求为何会发生变化？
+- Change in software development is **as inevitable as it is difficult to control**.  
+  软件开发中的变更既**不可避免，又难以控制**。
+- **Better understanding:** As the project progresses, new requirements, system features, strengths, limitations, and defects become apparent.  
+  **理解加深：** 随着项目推进，新的需求、系统特性、优缺点及缺陷逐渐显现。
+- **The problem world keeps changing:** Business, context, technologies, markets, organizational structures, new regulations, new opportunities, and evolving priorities/constraints all shift over time.  
+  **外部环境持续变化：** 业务、背景、技术、市场、组织架构、新法规、新机遇以及不断演变的优先级与约束都在变化。
+- **Possible responses to change:** **Add, modify, or remove** requirements.  
+  **应对变更的方式：** **新增、修改或删除**需求。
+
+### Why Requirements Changes Must Be Managed | 为何必须管理需求变更
+- Changes affect objectives, concepts, requirements, and assumptions during RE, during software development, and after deployment.  
+  变更会在需求阶段、开发阶段以及部署之后影响目标、概念、需求与假设。
+- A change triggers a **new RE cycle** (elicit, evaluate, document, consolidate), facilitated by change anticipation and traceability management.  
+  变更会触发**新一轮需求工程循环**（获取、评估、文档化、整合），并依靠变更预测与可追溯性管理来推进。
+- It is fundamentally an **information management problem**: consistency maintenance, change propagation, and versioning.  
+  它本质上是一个**信息管理问题**：涉及一致性维护、变更传播和版本控制。
+- **Definition of Requirements (Change) Management:** The process of **anticipating, evaluating, agreeing on, and propagating** changes in Requirements Document (RD) items.  
+  **需求（变更）管理的定义：** 对需求文档条目中的变更进行**预测、评估、达成一致并传播落实**的过程。
+
+### Change Management Policies | 变更管理策略
+- Concerned with the procedures, processes, and standards used to manage changes to system requirements.  
+  关注用于管理系统需求变更的程序、流程和标准。
+- Policies typically cover:  
+  策略通常涵盖以下内容：
+  1. The change request process and required information for each request.  
+     变更请求流程及每份请求所需填写的信息。
+  2. The process for analyzing impact and costs using traceability information.  
+     利用可追溯性信息分析变更影响与成本的流程。
+  3. Membership of the formal body (e.g., Change Control Board) reviewing change requests.  
+     正式审议变更请求的机构（如变更控制委员会）成员构成。
+  4. Software tool support for the change control process.  
+     变更控制流程所需的软件工具支持。
+  5. Status tracking for change requests and requirements (e.g., *proposed, rejected, accepted, included*).  
+     变更请求与需求的状态跟踪（如*已提议、已拒绝、已接受、已纳入*）。
+
+### The Change Management Process (3 Steps) | 变更管理三步流程
+1. **Problem Identification & Change Proposal:** A requirements problem is identified (from analysis, new customer needs, or operational issues); requirements are analyzed and changes are proposed.  
+   **问题识别与变更提议：** 发现需求问题（源于需求分析、新客户需求或运行故障）；分析需求并提出变更方案。
+2. **Change Analysis & Costing:** Analyze how many requirements and system components are affected, and estimate the rough cost in **time and money**.  
+   **变更分析与成本估算：** 评估受影响的需求与系统组件数量，估算所需的**时间与资金**成本。
+   - *Key checks during analysis:* Customers may misunderstand requirements and suggest unnecessary changes; use traceability to assess consequences; negotiate with customers if consequential changes are unacceptable, or if cost, time, or risk is too high.  
+     *分析关键点：* 客户可能因误解需求而提出不必要变更；借助可追溯性评估连锁影响；若后续影响不可接受，或成本、时间、风险过高，需与客户协商。
+3. **Change Implementation:** Produce a set of amendments to the RD or a new document version, and **validate it** using normal QA checking procedures.  
+   **变更实施：** 生成需求文档的修订记录或发布新版本，并通过常规质量保证（QA）流程进行**验证**。
+
+### Change Request Form | 变更请求单
+- Records proposed changes and circulates them to all personnel involved in the analysis.  
+  用于记录提议的变更，并流转给参与分析的所有相关人员。
+- Typical fields include: **Date, Customer, Requester, Product (including version), Description & rationale, Change analysis fields, Signature fields, Status, and Comments**.  
+  常见字段包括：**日期、客户、申请人、产品及版本号、变更描述与理由、变更分析栏、签名栏、状态和备注**。
+
+### Change Management Tool Support | 变更管理的技术工具支持
+- Provided via requirements management tools or configuration management tools; typical facilities include:  
+  可通过需求管理工具或配置管理工具实现，常见功能包括：
+  - Electronic change request forms and a central database to store/manage requests.  
+    电子变更请求单以及用于存储和管理请求的数据库。
+  - An instantiable change workflow model (identifying who is responsible for the next stage).  
+    可实例化的变更工作流模型（明确下一阶段的责任人）。
+  - Electronic form transfer, email notifications upon completion, electronic signatures, discussion forums, and direct links to the requirements database.  
+    表单电子流转、完成后的邮件通知、电子签名、讨论区以及与需求数据库的直接链接。
+
+---
+
+## 3. Impacts of Requirements Changes | 需求变更的影响
+
+- **Late unassessed changes:** Requirements changing toward the end of development without impact assessment cause severe disruption.  
+  **后期无评估变更：** 开发后期未经影响评估就变更需求会造成严重混乱。
+- **Confusion & rework:** Unmatched or outdated requirements specifications lead to misunderstanding and unnecessary rework.  
+  **混乱与返工：** 不匹配或过时的需求规格说明会导致理解偏差和不必要的返工。
+- **Wasted effort:** Time is wasted coding, writing test cases, or documenting requirements that no longer exist.  
+  **资源浪费：** 团队把时间耗费在编写已废弃需求的代码、测试用例或文档上。
+
+---
+
+## 4. Traceability Management | 可追溯性管理
+
+### Definition of Requirements Traceability | 需求可追溯性的定义
+- **Gotel & Finkelstein (1994):** The ability to describe and follow the life of a requirement in both **forwards and backwards** directions—from its origins, through development and specification, to deployment and use, and through ongoing refinement.  
+  **Gotel & Finkelstein (1994)：** 能够在**正向和反向**两个方向上描述并追踪需求整个生命周期的能力——从起源、开发与规格说明，到部署使用以及持续迭代优化。
+- **IEEE Std 830-1998:** An SRS is traceable if the origin of each requirement is clear and if it facilitates referencing each requirement in future development or enhancement documentation.  
+  **IEEE Std 830-1998：** 若每条需求的来源清晰，且便于在未来开发或增强文档中被引用，则该需求规格说明书具有可追溯性。
+- A requirement is traceable if you can discover **who** suggested it, **why** it exists, **what** other requirements relate to it, and **how** it links to design, implementation, and user documentation.  
+  如果能查明一条需求是**谁**提出的、**为何**存在、与**哪些**其他需求相关，以及它如何关联到设计、实现与用户文档，那么它就是可追溯的。
+
+### Benefits of Traceability | 可追溯性的价值与收益
+- **Prevents losing knowledge** and **reduces risk** (e.g., if a key team member leaves).  
+  **防止知识流失**并**降低风险**（例如核心团队成员离职）。
+- **Impact analysis & change control:** Accurately evaluates the ripple effect of changes.  
+  **影响分析与变更控制：** 精准评估变更的连锁影响。
+- **Supports verification & improves quality:** Aids certification, defect localization, and making changes correctly and completely.  
+  **支持验证与提升质量：** 助力认证审查、缺陷定位，确保变更完整且准确。
+- **Process monitoring:** Missing traceability links indicate the completion level of the project.  
+  **过程监控：** 缺失的追溯链接可以反映项目的完成进度。
+- **Reengineering & reuse:** Records reverse-engineering knowledge and identifies reusable assets (design, code) tied to a requirement.  
+  **再工程与复用：** 记录逆向工程知识，并识别与需求配套的可复用设计或代码资产。
+
+### Traceability Challenges | 可追溯性面临的挑战
+- Different stakeholders require different information.  
+  不同利益相关者需要不同类型的追溯信息。
+- Huge volume of traceability information must be tracked and maintained.  
+  需要跟踪和维护的追溯信息体量庞大。
+- **Manual link creation is very demanding** (likely the most annoying problem) → specialized tools must be used.  
+  **手动创建链接极其繁琐**（可能是最令人头疼的问题）→ 必须借助专业工具。
+- Integrating heterogeneous models/artifacts (requirements, design, tests, code, rationales) is non-trivial and requires **organizational commitment**.  
+  集成异构模型与产物（需求、设计、测试、代码、理由）颇具难度，需要**组织层面的坚定支持**。
+
+### Traceability Directions | 可追溯性的方向
+- Traceability links are **bidirectional** (forward & backward) and can be **horizontal** (within the same phase) or **vertical** (across different phases).  
+  追溯链接是**双向的**（正向与反向），既可以是**水平的**（同一阶段内），也可以是**垂直的**（跨阶段）。
+- **Backward traceability** (to previous stages: *"Why is this here? Where does it come from?"*) depends on explicit references to earlier sources.  
+  **后向追溯**（追溯到前置阶段：“为何存在？来自哪里？”）依赖于对早期来源的明确引用。
+- **Forward traceability** (to spawned documents: *"Where is this taken into account? What are the implications?"*) depends on each element having a **unique name or reference number**.  
+  **前向追溯**（追溯到后续文档：“在哪里被考虑？有何影响？”）依赖于每个元素拥有**唯一名称或编号**。
+
+| Direction (from Req POV) / 方向 | Link Path / 链接路径 | Purpose / 作用 |
+| :--- | :--- | :--- |
+| **Forward-to** (前向指向需求) | Preceding docs $\rightarrow$ Req doc<br>前置文档 $\rightarrow$ 需求文档 | Helps validation; evaluates which requirements are affected by changes to users' needs.<br>辅助确认；评估用户需求变化会影响哪些需求条目。 |
+| **Forward-from** (从需求前向出发) | Req doc $\rightarrow$ Design / Implementation<br>需求文档 $\rightarrow$ 设计/实现文档 | Helps assure that all requirements have been satisfied.<br>确保所有需求都已得到满足。 |
+| **Backward-to** (后向指向需求) | Design / Implementation $\rightarrow$ Req doc<br>设计/实现文档 $\rightarrow$ 需求文档 | Helps determine *why* each item is designed or implemented.<br>确定每个设计或实现项存在的理由。 |
+| **Backward-from** (从需求后向出发) | Req doc $\rightarrow$ Source docs / People<br>需求文档 $\rightarrow$ 来源文档/提出人 | Helps validation; evaluates how changes to requirements impact stakeholders' needs.<br>辅助确认；评估需求变更如何影响利益相关者的诉求。 |
+
+### Types of Traceability | 可追溯性的常见类型
+- **Requirements–Source:** Links requirements to the person or document that originated them.  
+  **需求—来源追溯：** 将需求链接到提出人或原始文档。
+- **Requirements–Rationale:** Links requirements to the reasoning behind them.  
+  **需求—理由追溯：** 将需求链接到其背后的决策理由。
+- **Requirements–Requirements:** Links requirements to other dependent requirements.  
+  **需求—需求追溯：** 链接相互依赖的需求条目。
+- **Requirements–Architecture:** Links requirements to the subsystems implementing them (vital when multiple subcontractors develop different subsystems).  
+  **需求—架构追溯：** 将需求链接到实现它的子系统（多方分包开发时尤为关键）。
+- **Requirements–Design:** Links requirements to specific hardware/software components.  
+  **需求—设计追溯：** 将需求链接到具体的软硬件组件。
+- **Requirements–Interface:** Links requirements to external system interfaces used to fulfill them.  
+  **需求—接口追溯：** 将需求链接到支撑其实现的外部系统接口。
+- **Requirements–Feature:** Links requirements to product features.  
+  **需求—特性追溯：** 将需求链接到产品特性。
+- **Requirements–Tests:** Links requirements to test cases verifying their implementation.  
+  **需求—测试追溯：** 将需求链接到验证其实现的测试用例。
+- **Requirements–Code:** Generally not established directly, but can be inferred.  
+  **需求—代码追溯：** 通常不直接建立，但可通过中间层间接推断。
+
+### Traceability Representations | 可追溯性的表示方法
+
+| Representation / 表示方式 | Characteristics (EN) | 特点与适用场景 (中文) |
+| :--- | :--- | :--- |
+| **Traceability Table**<br>追溯表 | Shows backward and forward links across several elements, but it is **difficult to capture different link types**. | 可展示多个元素间的前后向链接，但**难以区分不同类型的链接关系**。 |
+| **Traceability Matrix**<br>追溯矩阵 | Defines links between **pairs of elements** (e.g., req–req, use case–req, req–test) and captures relationship types (`specifies`, `depends on`, `is parent of`, `constrains`); **more amenable to automation** than tables. | 定义**成对元素**间的链接，可明确标注关系类型（如“规定”、“依赖”、“约束”）；比追溯表**更易于自动化**。 |
+| **Traceability List**<br>追溯列表 | Simplified alternative when hundreds or thousands of requirements make matrices **too large and sparsely populated**; lists related IDs alongside each requirement description. | 当需求多达数百上千条导致矩阵**过于庞大且稀疏**时的简化方案；在每条需求旁直接列出关联需求的 ID 列表。 |
+| **Feature Diagrams**<br>特性图 | Graphical representation for **variant** links showing commonalities & variations in a system family (`mandatory`, `optional`, `exclusive OR`, `non-exclusive OR`); compactly represents large numbers of variants (e.g., $1 \times 2 \times 3 \times 2 \times 3 = 36$ variants). | 用于表示**变体**链接的图形化方法，展示产品族的共性与差异（必选、可选、互斥或、非互斥或）；能紧凑表达大量变体组合。 |
+
+### Traceability Planning & Policies | 可追溯性规划与策略
+- Traceability must be planned just like any other project: identify stakeholders, needs (analysis/reports), measurable & feasible objectives, link/attribute definitions, auto-inference possibilities, collection process (who & when), roles/access, updates, exceptional situations (e.g., lack of time), and tools/queries.  
+  可追溯性必须像项目一样规划：明确利益相关者、分析/报告需求、可衡量且可行的目标、链接与属性定义、自动推断能力、采集流程（何人何时采集）、权限、更新机制、异常情况（如时间紧缺）及工具。
+- **Traceability policies** formally define **what** traceability information should be maintained and **how**.  
+  **可追溯性策略**正式规定了应当维护**哪些**追溯信息以及**如何**维护。
+
+---
+
+## 5. Measurement Metrics & Scalability | 度量指标与可扩展性
+
+### RE Measurement Metrics | 需求工程度量指标
+- Used to guide improvements across the RE process (from full lifecycle to specific artifacts) and compare against benchmark values.  
+  用于指导改进需求工程流程（覆盖全生命周期及具体产物），并与基准值进行对比分析。
+
+| Category / 类别 | Purpose (EN) | 目的 (中文) | Examples / 示例 |
+| :--- | :--- | :--- | :--- |
+| **Project Metrics**<br>项目度量指标 | Assist management in understanding **progress and productivity**; used for day-to-day status evaluation and triggering review processes. | 帮助管理层了解**项目进度与生产率**；用于日常状态评估及触发评审流程。 | **Completeness** (project progress); **Coverage** (% overall project completion).<br>**完整性**（进度指示）；**覆盖率**（整体完成百分比）。 |
+| **Quality Metrics**<br>质量度量指标 | Measure the **quality of requirements work products** (do not necessarily reflect project progress or productivity). | 衡量**需求工作产物的质量**（不一定反映进度或生产率）。 | **Derivation** (all reqs traceable back to stakeholder requests); **Requirement quality** (% of reqs passing first review).<br>**派生性**（全部需求可追溯至提出方）；**需求质量**（首次评审通过率）。 |
+
+### Scalability | 可扩展性
+- Processes established at the beginning of a project often fail to account for **requirements explosion** (e.g., starting with 50 features and ending with 5,000 features as each feature expands).  
+  项目初期制定的流程往往未考虑到**需求爆炸**（例如初期仅 50 个特性，随着细化最终膨胀到 5,000 个）。
+- Managing and tracing such large volumes in modern projects is only feasible with proper techniques and **Requirements Management (RM) tools**.  
+  在当今大型项目中，只有借助合适的方法与**需求管理（RM）工具**，才能有效管理与追踪如此庞大的需求量。
+
+---
+
+## 6. Requirements Management (RM) Tool Support | 需求管理工具支持
+
+### Types of RM Tools | 常见工具类型
+- Companies use various tools depending on needs: **Word processors** (MS Word with templates), **Spreadsheets** (Excel), **industrial-strength commercial RM tools**, **internal/custom tools**, **open-source RM tools**, plus **bug tracking, collaboration, prototyping, and modeling tools**.  
+  不同企业根据需求使用各类工具：**文字处理软件**（带模板的 Word）、**电子表格**（Excel）、**工业级商业 RM 工具**、**自研工具**、**开源 RM 工具**，以及**缺陷追踪、协作、原型和建模工具**。
+- **Key Takeaway:** Requirements Management implies **Integration**!  
+  **核心理念：** 需求管理本质上意味着**集成（Integration）**！
+
+### What to Look For in an RM Tool | 选择 RM 工具的核心考量
+- Support for requirement/link types & attributes, specifications & models, **version & change management**, and a central **database repository**.  
+  支持需求与链接的类型/属性、规格说明与模型、**版本与变更管理**以及集中式**数据库仓库**。
+- **Traceability**, **analysis** (impact, completeness, style, diffs), **automatic inspection** (rule-based), visualization & reports, and automated RD generation.  
+  支持**可追溯性**、各类**分析**（影响、完整性、风格、差异）、基于规则的**自动审查**、可视化报表及需求文档自动生成。
+- Status monitoring, **access control**, import/export, stakeholder communication, **scripting language** (for automation), and **reuse** of requirements, models, and projects.  
+  支持状态监控、**访问控制**、导入导出、利益相关者沟通、用于自动化的**脚本语言**，以及需求/模型/项目的**复用**。
+
+### Benefits of Using an RM Tool | 使用 RM 工具的主要优势
+1. Manage versions and changes systematically.  
+   系统化地管理版本与变更。
+2. Store rich requirements attributes.  
+   存储丰富的需求属性。
+3. Facilitate rapid impact analysis.  
+   促进快速的影响分析。
+4. Identify missing and extraneous requirements.  
+   识别遗漏或多余的需求。
+5. Track requirements status and issue status.  
+   实时追踪需求状态与问题状态。
+6. Control access permissions.  
+   控制访问权限。
+7. Improve communication with stakeholders.  
+   加强与利益相关者的沟通。
+8. Enable reuse of requirements across projects.  
+   实现跨项目的需求复用。
