@@ -1,234 +1,333 @@
-# Chapter 5: UI Design Guidelines & Principles
-# 第五章：用户界面设计指南与原则
+# Chapter 5: Requirements Specification & Documentation
+# 第五章：需求规格说明与文档化
+
+> Source: Tsui, F., Karam, O., & Bernal, B. (2023). *Essentials of Software Engineering* (5th ed.). Jones & Bartlett Learning.  
+> 来源：Tsui, F., Karam, O., & Bernal, B. (2023).《软件工程基础》（第5版）.
 
 ---
 
-## 1. Interaction Model | 交互模型
+## 1. Overview & Objectives | 概述与学习目标
 
-- Interaction models help us understand the communication between the user and the system.  
-  交互模型帮助我们理解用户与系统之间的沟通方式。
-- Before we propose a design solution, we must articulate the problem.  
-  在提出设计解决方案之前，我们必须先清晰地阐述问题。
+### Lesson Objectives | 学习目标
+- To understand different techniques that can be used in the requirements specification process.  
+  理解需求规格说明过程中可以使用的不同技术。
+- To evaluate alternative techniques for requirements specification.  
+  评估需求规格说明的各种备选技术。
 
-### How Models Identify the Problem Space | 模型如何帮助识别问题空间
-- Identify what the problem is with the current interface.  
-  识别当前界面存在什么问题。
-- Understand what users find difficult.  
-  了解用户觉得哪些地方难以操作。
-- Determine what functionality users want.  
-  明确用户需要什么功能。
-- Check whether all users have the same requirements.  
-  确认所有用户是否具有相同的需求。
-
----
-
-## 2. Donald Norman's Model (Execution–Evaluation Cycle) | 唐·诺曼模型（执行-评估周期）
-
-- The interactive cycle can be divided into two major phases: **execution** and **evaluation**.  
-  交互周期可以分为两大主要阶段：**执行（Execution）**和**评估（Evaluation）**。
-
-### Key Concepts | 核心关键词
-- **Goal:** What you want to achieve (e.g., invite a friend to lunch).  
-  **目标：** 你想要达成的目的（例如：邀请朋友吃午饭）。
-- **Intentions:** The chosen approach to achieve the goal (e.g., texting, voice call, or email).  
-  **意图：** 为实现目标而选择的方式（例如：发短信、打电话还是发邮件）。
-- **Actions:** The concrete steps performed (e.g., pick up a phone → unlock → ... → send the message).  
-  **行动：** 具体的操作步骤（例如：拿起手机 → 解锁 → …… → 发送消息）。
-- Goals do not specify particular actions, and goals and intentions do not have a one-to-one relationship.  
-  目标本身并不指定具体行动，而且目标与意图之间也不是一对一的关系。
-- For example, the goal "Delete text" can lead to an intention using the **Edit menu** or an intention using the **Delete key**, and each intention involves a sequence of actions.  
-  例如，“删除文本”这一目标可以通过使用**编辑菜单**或使用**删除键**这两种不同意图来实现，而每种意图都包含一系列具体动作。
-
-### The Seven Stages of Action | 行动的七个阶段
-1. **User establishes the goal** *(Goal)*  
-   **用户确立目标** *（目标）*
-2. **Formulates intention** *(Execution)*  
-   **形成意图** *（执行阶段）*
-3. **Specifies actions at interface** *(Execution)*  
-   **在界面上明确具体操作** *（执行阶段）*
-4. **Executes action** *(Execution)*  
-   **执行操作** *（执行阶段）*
-5. **Perceives system state** *(Evaluation)*  
-   **感知系统状态** *（评估阶段）*
-6. **Interprets system state** *(Evaluation)*  
-   **解释系统状态** *（评估阶段）*
-7. **Evaluates system state with respect to goal** *(Evaluation)*  
-   **对照目标评估系统状态** *（评估阶段）*
-
-### The Two Gulfs | 两大鸿沟
-- Some systems are harder to use than others because of two gulfs; in HCI, we aim to **reduce the gap** in these gulfs.  
-  有些系统比其他系统更难用，是因为存在两大鸿沟；在人机交互（HCI）中，我们的目标是**缩小这些鸿沟**。
-- **Gulf of Execution:** The user's formulation of action $\neq$ the action allowed by the system.  
-  **执行鸿沟：** 用户构想的操作 $\neq$ 系统允许的操作。
-- **Gulf of Evaluation:** The user's expectation of the system state $\neq$ the actual presentation of that state from the system (the distance between physical presentation and user expectation).  
-  **评估鸿沟：** 用户对系统状态的预期 $\neq$ 系统实际呈现的状态（即系统物理呈现与用户预期之间的差距）。
-
-### 7 Questions to Check if the Gulfs Are Bridged | 检验鸿沟是否已弥合的 7 个问题
-1. How easily can one determine the function of the device?  
-   用户能否轻松判断设备的功能？
-2. How easily can one tell what actions are possible?  
-   用户能否轻松看出可以执行哪些操作？
-3. How easily can one determine mapping from intention to physical movement?  
-   用户能否轻松建立从意图到物理动作的映射？
-4. How easily can one perform the action?  
-   用户能否轻松执行该操作？
-5. How easily can one tell what state the system is in?  
-   用户能否轻松了解系统当前处于什么状态？
-6. How easily can one determine mapping from system state to interpretation?  
-   用户能否轻松将系统状态映射到自身理解？
-7. How easily can one tell if the system is in the desired state?  
-   用户能否轻松判断系统是否已达到预期状态？
+### What is Requirements Specification & Documentation? | 什么是需求规格说明与文档化？
+- **Position in RE Process:** Elicitation & Analysis (Chap. 2–3) → Evaluation (Chap. 4) → **Specification & Documentation (Chap. 5)** → Resulting product: **Requirements Document (RD)**.  
+  **在需求工程流程中的位置：** 需求获取与分析（第2–3章）→ 需求评估（第4章）→ **规格说明与文档化（第5章）** → 最终产物：**需求文档（RD）**。
+- It provides a **precise definition** of all features of the agreed system: objectives, concepts, relevant domain properties, system/software requirements, assumptions, and responsibilities.  
+  它对达成一致的系统所有特性提供**精确定义**：目标、概念、相关领域属性、系统/软件需求、假设及职责。
+- It records the **rationale** for options taken, organizes everything in a **coherent structure**, and presents documentation in a form **understandable by all parties**.  
+  它记录所选方案的**理由（Rationale）**，以**连贯的结构**组织内容，并以**各方都能理解的形式**编写文档。
 
 ---
 
-## 3. UI Design Guidelines & Principles | UI 设计指南与原则
+## 2. Types of Requirements Specification | 需求规格说明的类型
 
-- UI design guidelines and principles can be used to **guide the design of UIs** and **evaluate UIs**.  
-  UI 设计指南与原则可用于**指导用户界面设计**以及**评估用户界面**。
+- Requirements for a software system set out what the system should do and define constraints on its operation and implementation.  
+  软件系统的需求规定了系统应该做什么，并定义了对其运行和实现的约束。
 
----
-
-## 4. Shneiderman's Eight Golden Rules | 施奈德曼八大黄金法则
-
-1. **Strive for consistency | 力求一致性**
-   - Consistent sequences of actions should be required in similar situations.  
-     在相似情境下应要求一致的操作顺序。
-   - Identical terminology should be used in prompts, menus, and help screens.  
-     在提示信息、菜单和帮助界面中应使用完全相同的术语。
-
-2. **Enable frequent users to use shortcuts | 为高频用户提供快捷方式**
-   - As frequency of use increases, users desire to reduce the number of interactions and increase the pace of interaction.  
-     随着使用频率的提高，用户希望减少交互次数并加快操作节奏。
-   - Abbreviations, function keys, hidden commands, and macro facilities (e.g., select & drag, macOS Shortcuts App) are very helpful to expert users.  
-     缩写、功能键、隐藏命令和宏功能（如框选拖拽、macOS 快捷指令 App）对熟练用户非常有帮助。
-
-3. **Offer informative feedback | 提供有信息量的反馈**
-   - For every operator action, there should be some system feedback, and feedback should be **immediate** to prevent the system from looking slow.  
-     用户的每一次操作都应有系统反馈，且反馈应当**即时**，以避免系统显得迟缓。
-   - **Frequent & minor actions:** Modest response (e.g., clicks/taps, loading, scrolling, icon changes, animations, icon badges).  
-     **高频/次要操作：** 给出适度反馈（例如点击反馈、加载提示、滚动、图标变化、动画、角标）。
-   - **Infrequent & major actions:** Substantial response (e.g., state or page changes, color changes, alert windows).  
-     **低频/重要操作：** 给出显著反馈（例如状态或页面切换、颜色变化、警告弹窗）。
-
-4. **Design dialogs to yield closure | 设计具有结束感的对话流程**
-   - Sequences of actions should be organized into groups with a **beginning, middle, and end**.  
-     操作序列应被组织成具有**开始、过程和结束**的完整分组。
-   - Informative feedback upon completion gives users satisfaction of accomplishment, relief, and a clear signal to move on (e.g., displaying a "Thank you" confirmation page after a purchase).  
-     任务完成时的明确反馈能给用户带来成就感与安心感，并提示可以进入下一步（例如下单完成后显示“感谢购买”确认页）。
-
-5. **Offer simple error handling | 提供简单的错误处理**
-   - If an error is made, the system should detect the error and offer simple, comprehensible mechanisms for handling it.  
-     一旦发生错误，系统应能够检测到错误，并提供简单、易懂的解决机制。
-
-6. **Permit easy reversal of actions | 允许轻松撤销操作**
-   - This feature relieves anxiety because users know errors can be undone, encouraging exploration of unfamiliar options.  
-     该功能可以缓解用户焦虑，因为用户知道错误可以撤销，从而鼓励他们探索不熟悉的功能选项。
-
-7. **Support internal locus of control | 支持内部控制感**
-   - Experienced operators strongly desire the sense that they are in charge of the system and that the system responds to their actions.  
-     有经验的用户强烈希望感受到自己是系统的掌控者，系统是在响应他们的操作。
-   - Design the system to make users the **initiators** of actions rather than the **responders** (avoid forcing unwanted updates or misleading subscription prompts).  
-     系统设计应让用户成为动作的**发起者**而非**被动响应者**（避免强制更新或误导性的订阅弹窗）。
-
-8. **Reduce short-term memory load | 减轻短期记忆负担**
-   - Human short-term memory limitations require displays to be kept simple and multiple-page displays to be consolidated (e.g., using **chunking** and **recognition rather than recall**).  
-     人类短期记忆的局限性要求界面保持简洁，并将多页内容合理整合（例如使用**组块化**以及**识别优于回忆**的原则）。
-
----
-
-## 5. Norman's Design Principles | 诺曼设计原则
-
-1. **Visibility | 可见性**
-   - Refers to the visibility of functions and clear controls or information.  
-     指功能的可见性以及清晰的控件和信息呈现。
-   - The more visible functions are, the more likely users will know what to do next; when functions are "out of sight," they are harder to find and use.  
-     功能越可见，用户就越容易知道下一步该做什么；当功能被“隐藏在视线之外”时，就更难被发现和使用。
-
-2. **Feedback | 反馈**
-   - Sending back information about what action has been done and what has been accomplished (using sound, highlighting, animation, or combinations).  
-     向用户回传已完成的操作及其结果的信息（通过声音、高亮、动画或它们的组合）。
-
-3. **Constraints | 约束**
-   - Restricting the kind of user interaction that can take place at a given moment.  
-     限制在特定时刻可以发生的用户交互类型。
-   - Prevents invalid data from being entered and invalid actions from being performed.  
-     防止用户输入无效数据或执行无效操作。
-
-4. **Mapping | 映射**
-   - Refers to the relationship between controls and their effects in the world (e.g., arranging stove knobs to visually match the layout of the burners).  
-     指控件与其在现实/系统中产生的效果之间的关系（例如将炉灶旋钮的排列方式与炉头位置一一对应）。
-
-5. **Consistency | 一致性**
-   - Designing interfaces to have similar operations and use similar elements for achieving similar tasks to enhance learnability.  
-     设计界面时让相似的任务采用相似的操作和相似的元素，以提高易学性。
-
-6. **Affordance | 可供性（功能可见性）**
-   - An attribute of an object that allows people to know how to use it (includes physical affordance and **visual affordance** for virtual UI objects like buttons and sliders).  
-     物体的某种属性，使人们一眼就知道如何使用它（包括物理可供性，以及虚拟界面元素如按钮、滑块的**视觉可供性**）。
-
-### Industry UI Design Guidelines | 主流行业 UI 设计指南
-- **Google Material Design Guidelines:** `https://material.io/guidelines/#`  
-  **Google Material Design 指南**
-- **Apple iOS Human Interface Guidelines:** `https://developer.apple.com/ios/human-interface-guidelines/overview/design-principles/`  
-  **苹果 iOS 人机界面指南**
-- **Microsoft Windows Design Guidelines:** `https://developer.microsoft.com/en-us/windows/apps/design`  
-  **微软 Windows 设计指南**
-
----
-
-## 6. Techniques to Draw the User's Attention | 吸引用户注意力的技巧
-
-| Technique / 技巧 | Usage & Notes (EN) | 用法与注意事项 (中文) |
+| Aspect / 维度 | User Requirements Document (URD) / 用户需求文档 | System Requirements Document (SRD / SRS) / 系统需求文档 |
 | :--- | :--- | :--- |
-| **Blinking / Flashing** | Draws attention; use for **urgent messages only**; not suitable for long messages (hard to read); annoying if used frequently. | 吸引注意力；**仅用于紧急消息**；不适合长文本（难以阅读）；频繁使用会令人烦躁。 |
-| **Bold** | Effective way to make something stand out (e.g., screen/report titles & captions). | 让内容脱颖而出的有效方式（例如页面/报告标题和说明文字）。 |
-| **Underlining** | Simple way to make a text object stand out; **use sparingly** because it reduces legibility. | 突出文本的简单方式；**应谨慎使用**，因为它会降低文字可读性。 |
-| **Sound** | Usually for error messages (e.g., "beep"); can be annoying, so users should have a **turn-off option**. | 通常用于错误提示（如“嘀”声）；可能令人反感，因此必须提供**关闭选项**。 |
-| **Colour** | Use a colour that stands out from the rest of the system. | 使用与系统其余部分形成对比的颜色。 |
-
-### Effective Uses of Colour | 颜色的有效用途
-- Highlight differences between information.  
-  突出显示信息之间的差异。
-- Group information.  
-  对信息进行分组。
-- Code simple messages (e.g., error messages).  
-  编码简单消息（例如错误提示）。
-- Draw attention and indicate status.  
-  吸引注意力并指示状态。
-
-### Human Expectations of Colour | 人类对颜色的普遍预期
-- **Red:** Stop, fire, hot, danger.  
-  **红色：** 停止、火、热、危险。
-- **Yellow:** Caution, slow, desert.  
-  **黄色：** 警告、减速、沙漠。
-- **Green:** Go, OK, clear, vegetation, safe.  
-  **绿色：** 通行、正常、清除、植被、安全。
-- **Blue:** Cold, water, calm, sky, neutral.  
-  **蓝色：** 寒冷、水、平静、天空、中性。
+| **Also Known As / 别名** | System Definition Document<br>系统定义文档 | Software Requirements Specification (SRS) / Functional Specifications<br>软件需求规格说明书 / 功能规格说明书 |
+| **Level of Detail / 详细程度** | High-level, abstract requirements.<br>高层次、抽象的需求。 | More precise and detailed extended version of user requirements.<br>用户需求的扩展版本，更加精确和详细。 |
+| **Notation / 编写方式** | Natural language with easy-to-understand diagrams and tables.<br>自然语言，辅以易于理解的图表和表格。 | Structured natural language supported by system models and tables.<br>结构化自然语言，辅以分析阶段建立的系统模型和表格。 |
+| **Purpose / 用途** | Used by people involved in using and procuring the system.<br>供使用和采购系统的人员使用。 | Starting point for system design; basis of a **contract** between developer and customer (must be complete and consistent).<br>系统设计的起点；开发者与客户之间**合同**的基础（必须完整且一致）。 |
+| **Target Readers / 目标读者** | Client managers, System end-users, Client engineers, Contractor managers, System architects.<br>客户经理、系统最终用户、客户工程师、承包商经理、系统架构师。 | System end-users, Client engineers, System architects, Software developers.<br>系统最终用户、客户工程师、系统架构师、软件开发人员。 |
 
 ---
 
-## 7. Errors: Slips vs. Mistakes | 错误类型：失误（Slip）vs. 认知错误（Mistake）
+## 3. Notation for Requirements Specification | 需求规格说明的表示法
 
-| Type / 类型 | Definition / 定义 | Examples / 例子 | Solution / 解决方法 |
-| :--- | :--- | :--- | :--- |
-| **Slip (失误)** | User understands the system & goal and formulates the right action, **but executes an incorrect action** (occurs at the **Execution** stage).<br>用户理解系统和目标，也制定了正确方案，但**执行了错误的动作**（发生在**执行**阶段）。 | Choosing "Quit" instead of the command next to it; closing a window when intending to resize it.<br>想点旁边的命令却误点了“退出”；想调整窗口大小却误点了关闭。 | **Better interface design:**<br>1. Provide adequate separation between selectable elements.<br>2. Minimize typing by using menus.<br>3. Provide clear feedback on the system's current state.<br>**改进界面设计：** 1) 拉开可选元素的间距；2) 用菜单减少打字；3) 提供清晰的系统状态反馈。 |
-| **Mistake (错误/认知偏差)** | An incorrect action is taken based on an **incorrect decision**—the user may not even have the right intention (occurs at the **Goal/Intention** stage).<br>基于**错误决策**而采取的错误行动——用户甚至可能没有正确的意图（发生在**目标/意图**阶段）。 | Using MS Word to design a name card.<br>用 MS Word 来设计名片。 | **Better understanding of the system:** Improve conceptual models, clarity, and guidance.<br>**加深对系统的理解：** 改善概念模型、界面清晰度与引导说明。 |
+### 3.1 Free Documentation in Unrestricted Natural Language (NL) | 无限制自然语言的自由文档
 
-- *Further reading:* `https://www.nngroup.com/articles/user-mistakes/`  
-  *延伸阅读：Nielsen Norman Group 关于用户错误的文章。*
+- **Advantages (优点):**
+  - Unlimited expressiveness, high communicability, and no training needed.  
+    表达能力无限、易于沟通、无需专门培训。
+- **Disadvantages (缺点):**
+  - Prone to many specification errors and flaws.  
+    容易产生各种规格说明错误和缺陷。
+  - **Inherent ambiguity:** Natural language is inherently ambiguous, which can be harmful (e.g., unclear grouping of `or` and `and` in safety-critical rules like train braking).  
+    **固有的歧义性：** 自然语言天生存在歧义，这可能会造成严重后果（例如列车制动规则中 `or` 和 `and` 组合不清）。
+  - **Confusion among logical connectives:** E.g., writing `If Case1 then S1 OR if Case2 then S2` (which logically evaluates to true too easily) instead of `If Case1 then S1 AND if Case2 then S2`.  
+    **逻辑连接词混淆：** 例如在分情况讨论时误将 `AND` 写成 `OR`。
+  - **Requirements amalgamation:** Several requirements are combined and expressed as a single requirement.  
+    **需求混杂（合并）：** 将多条需求揉成一条需求来表达。
 
 ---
 
-## 8. Error Messages Design (Nielsen, 2001) | 错误提示信息设计（Nielsen, 2001）
+### 3.2 Disciplined Documentation in Structured Natural Language | 结构化自然语言的规范文档
 
-- **Explicit:** Clearly indicate that something has gone wrong.  
-  **明确（Explicit）：** 清楚地指出出了问题。
-- **Human-Readable:** Expressed clearly in plain language using words, phrases, and concepts familiar to the user rather than system-specific terms.  
-  **通俗易懂（Human-Readable）：** 用用户熟悉的日常语言、词汇和概念清晰表达，而不是晦涩的系统术语。
-- **Polite:** Phrased in a way that doesn't blame users or imply that they are stupid or doing something wrong.  
-  **礼貌（Polite）：** 措辞温和，不指责用户，也不暗示用户愚蠢或做错了事。
-- **Precise:** Describe the exact problem, rather than vague generalities.  
-  **精准（Precise）：** 描述确切的问题所在，而不是含糊笼统的泛泛之谈。
-- **Constructive:** Provide advice on how to fix the problem.  
-  **具有建设性（Constructive）：** 提供如何解决该问题的具体建议。
+#### A. Local Rules on Writing Statements | 编写需求语句的局部规则
+
+1. **Stylistic Rules | 写作风格规则**
+   - Identify who will read the document and write accordingly.  
+     明确目标读者，并据此调整写作方式。
+   - Say what you are going to do before doing it, and define every concept before use.  
+     先概述接下来要说明的内容，且每个概念在使用前必须先定义。
+   - Keep asking yourself: *"Is this comprehensible? Is this enough? Is this relevant?"*  
+     不断自问：“这容易理解吗？信息足够吗？内容相关吗？”
+   - Never put more than one requirement, assumption, or domain property in a single sentence; keep sentences short.  
+     一句话中绝不超过一条需求、假设或领域属性；保持句子简短。
+   - Use **"shall"** for mandatory requirements and **"should"** for desirable prescriptions.  
+     强制性需求用 **"shall"**，期望性需求用 **"should"**。
+   - Avoid unnecessary jargon and acronyms; use suggestive examples to clarify abstract statements; supply diagrams for complex relationships.  
+     避免不必要的行话和缩写；用启发性的例子阐明抽象陈述；用图表展示复杂关系。
+
+2. **Decision Tables | 决策表**
+   - Used for complex combinations of conditions (input `if`-conditions, output `then`-conditions, binary `T`/`F` filling, where one column = one `AND`-combination).  
+     用于表示复杂的条件组合（输入为 `if` 条件，输出为 `then` 条件，用真值 `T`/`F` 填充，每一列代表一个“与”组合）。
+   - **Completeness check:** Requires $2^N$ columns for a full table ($N$ = number of binary conditions).  
+     **完整性检查：** 完整表格需要 $2^N$ 列（$N$ 为二元条件数）。
+   - **Table reduction:** Drop impossible cases based on domain properties; merge two columns differing only by a single `T`/`F` into `-` (don't care).  
+     **表格化简：** 根据领域属性剔除不可能的情况；将仅有一处 `T`/`F` 不同的两列合并为 `-`（无关项）。
+   - **Free test cases:** Automatically provides test cases with cause-effect coverage.  
+     **免费获得测试用例：** 自动提供具有因果覆盖率的测试用例。
+
+3. **Standardized Statement Templates | 标准化语句模板**
+   - **Identifier:** Suggestive and hierarchical if compound.  
+     **标识符：** 具有提示性；若为复合语句则采用层级编号。
+   - **Category:** Functional/quality req, assumption, domain property, definition, scenario example, etc.  
+     **类别：** 功能/质量需求、假设、领域属性、定义、场景示例等。
+   - **Specification:** Statement written following stylistic rules.  
+     **规格说明：** 按风格规则编写的需求正文。
+   - **Fit Criterion:** Quantifies the extent to which a statement must be satisfied [Robertson, 1999]; especially crucial for **measurability of NFRs** (e.g., *"At least 75% of travelers find displays helpful after 3 months"*).  
+     **验收/适应度标准（Fit Criterion）：** 量化需求必须满足的程度，对**非功能需求（NFR）的可衡量性**尤为重要（例如：“使用3个月后至少75%的旅客认为信息屏有帮助”）。
+   - **Source & Rationale:** For traceability to elicitation sources and better understanding.  
+     **来源与理由：** 用于追溯需求来源并帮助理解原因。
+   - **Interaction:** Contribution to or conflict with other statements.  
+     **相互作用：** 与其他需求之间的促进或冲突关系。
+   - **Priority, Stability & Commonality Levels:** For prioritization and change management.  
+     **优先级、稳定性与通用性级别：** 用于优先级排序和变更管理。
+
+#### B. Global Rules on Organizing the RD | 组织需求文档的全局规则
+
+- **Grouping Rules:** Put all items related to a common factor in the same section (e.g., system objective, system component, task, conceptual object, or software feature).  
+  **分组规则：** 将与同一要素相关的所有条目归入同一章节（例如按系统目标、系统组件、任务、概念对象或软件特性分组）。
+- **IEEE Std-830 Template | IEEE Std-830 标准模板：**
+  1. **Introduction:** Purpose, Product scope, Definitions/acronyms/abbreviations, References, Overview.  
+     **引言：** 文档目的、产品范围、定义/缩写、参考文献、概述。
+  2. **General Description:** Product perspective (software-environment boundary), Product functions, User characteristics, General constraints (hardware/platform), Assumptions & dependencies, Apportioning of requirements (optional/deferrable).  
+     **总体描述：** 产品视角（软件与环境边界）、产品功能、用户特征、一般约束、假设与依赖、需求分配（可选/可延后需求）。
+  3. **Specific Requirements:** Functional requirements, External interface reqs (interoperability), Performance reqs (time/space), Design constraints, Software quality attributes (security, reliability, maintainability), Other requirements.  
+     **具体需求：** 功能需求、外部接口需求、性能需求、设计约束、软件质量属性、其他需求。
+  4. **Appendices & Index**  
+     **附录与索引**
+- **Variant – VOLERE Template [Robertson, 1999]:** Adds explicit sections for domain properties, costs, risks, development workplan, etc.  
+  **变体——VOLERE 模板：** 增加了专门的章节来记录领域属性、成本、风险和开发工作计划等。
+
+---
+
+### 3.3 Use of Diagrammatic Notations | 图示表示法
+
+- Diagrammatic notations complement or replace NL prose; they are **semi-formal** (formal declaration of items & relationships + informal NL specification of item properties).  
+  图示表示法用于补充或替代自然语言叙述；它们属于**半形式化（Semi-formal）**方法（用形式化语法声明元素及其关系 + 用非形式化自然语言描述元素属性）。
+
+#### Overview of Common Diagrams | 常用图表总览
+
+| System Aspect / 系统维度 | Diagram Type / 图表类型 | Core Purpose / 核心作用 |
+| :--- | :--- | :--- |
+| **System Scope / 系统范围** | Context Diagram (上下文图) | Declares system components, what is in/out of the system, neighbors, and interfaces (DeMarco '78).<br>定义系统组件、系统边界内外范围、相邻实体及接口。 |
+| **Conceptual Structures / 概念结构** | Entity-Relationship Diagram (ERD / 实体关系图) | Declares entities, N-ary relationships ($N \ge 2$) with multiplicities, attributes, specialization (inheritance), and precise annotations. *(Limitation: no distinction between prescriptive & descriptive.)*<br>声明实体、多元关系及多重性、属性、特化（继承）和精确注释。*（局限：无法区分规定性需求与描述性事实。）* |
+| **Information Flows / 信息流** | Data Flow Diagram (DFD / 数据流图) | Captures operations (data transformation) linked by input/output data flows ($\neq$ control flow), components, and data repositories.<br>刻画通过输入/输出数据流（注意：不是控制流）连接的数据转换操作、系统组件和数据存储。 |
+| **System Operations / 系统操作** | Use Case Diagram (用例图) | Outline view of operations and actor interactions (replaced DFDs in UML); uses `<<include>>` (suboperation) and `<<extend>>` + precondition (exception variant).<br>展示操作与参与者交互的概要视图；使用 `<<include>>`（子操作）和 `<<extend>>` + 前置条件（异常变体）。 |
+| **Interaction Scenarios / 交互场景** | Sequence Diagram (顺序图 / 时序图) | Captures positive scenarios via time-ordered message sequences among lifelines.<br>按时间顺序刻画各生命线（对象实例）之间交互的正向场景。 |
+| **System Behaviors / 系统行为** | State Machine Diagram (状态图) | Captures admissible behaviors as state transitions triggered by instantaneous events (states have duration; includes initial/final states).<br>用由瞬时事件触发的状态转换来刻画系统允许的行为（状态有持续时间，含初始/终止状态）。 |
+| **Stimuli & Responses / 刺激与响应** | R-net Diagram (需求网络图) | Captures all required responses (chain of operations & decision points) to a single stimulus.<br>刻画系统对单一刺激所需的全部响应（操作链与决策点）。 |
+
+#### Deep Dive 1: Sequence Diagrams (UML) | 重点解析 1：顺序图
+- **Axes & Elements:** Vertical dimension shows **time**; horizontal dimension shows **lifelines** (objects/subsystems); rectangles on lifelines represent **activation/execution**.  
+  **坐标与元素：** 纵轴表示**时间**；横轴表示**生命线**（对象/子系统）；生命线上的矩形表示**激活/执行期**。
+- **Typical Object Stereotypes (BCE Pattern):**  
+  **常见对象类型：**
+  - **Boundary object** (e.g., `:AddAdvertUI`): Manages dialogue between actor and system.  
+    **边界对象：** 管理参与者与系统之间的交互对话。
+  - **Control object** (e.g., `:AddAdvert`): Manages overall object communication.  
+    **控制对象：** 管理整体的对象间通信。
+  - **Entity classes:** Problem domain layer mapping to data access layer.  
+    **实体类：** 问题领域层，映射到数据访问层。
+- **Message Types & Focus of Control:**  
+  **消息类型与控制焦点：**
+  - **Synchronous message:** Solid line with **full arrowhead**; caller suspends execution until control returns.  
+    **同步消息：** 实线+**实心箭头**；调用方暂停执行，直到控制权返回。
+  - **Asynchronous message:** **Open arrowhead**; caller does **not** halt execution while awaiting a return.  
+    **异步消息：** **开放箭头**；调用方无需等待返回即可继续执行。
+  - **Reply message:** Dashed arrow returning control (optional to draw).  
+    **返回消息：** 虚线箭头表示控制权返回（可省略不画）。
+  - **Object creation:** Dashed construction arrow pointing to the new object symbol.  
+    **对象创建：** 指向新对象符号的虚线构造箭头。
+  - **Focus of Control:** Shaded portion of an activation rectangle showing when active processing is occurring (vs. waiting).  
+    **控制焦点：** 激活矩形中的阴影部分，表示该对象正在进行实际处理（而非等待返回）。
+
+- **Interaction Operators (Combined Fragments) | 交互操作符（组合片段）：**
+
+| Operator | Meaning (EN) | 中文含义与说明 |
+| :--- | :--- | :--- |
+| **`alt`** | Alternatives: multiple operands; the one whose guard condition is true executes. | 抉择（分支）：多选一，满足保护条件（guard）的操作数执行。 |
+| **`opt`** | Option: single operand that executes only if its guard condition is true. | 可选：单分支，仅在条件为真时执行。 |
+| **`break`** | Performed instead of the remainder of the enclosing interaction fragment. | 中断：执行该片段后跳出外层交互片段的剩余部分。 |
+| **`loop`** | Repeats an operand while the guard condition remains true. | 循环：只要条件为真就重复执行。 |
+| **`par`** | Parallel: operands may be merged/interleaved in any order while preserving internal order. | 并行：各操作数可任意交错执行，同时保持各自内部顺序。 |
+| **`seq`** | Weak sequencing: order preserved per operand and on common lifelines, flexible across different lifelines. | 弱顺序：各操作数内部及共同生命线上的顺序不变，不同生命线可任意排序。 |
+| **`strict`** | Strict sequencing: enforces strict execution order of operands (not nested fragments). | 严格顺序：强制按严格顺序执行各操作数（不适用于嵌套片段）。 |
+| **`neg`** | Negative: describes an invalid interaction operand. | 否定：描述无效/禁止的交互。 |
+| **`critical`** | Critical region: events on lifelines in this region cannot be interleaved. | 临界区：区域内生命线上的事件不可被其他事件打断/交错。 |
+| **`ignore` / `consider`** | Specifies message types to ignore / explicitly consider (ignoring all others). | 忽略 / 考虑：指定交互中应忽略或仅需考虑的消息类型。 |
+| **`assert`** | Assertion: states the messaging sequence is the only valid continuation. | 断言：声明该消息序列是唯一有效的后续流程。 |
+
+- **Handling Complexity in Sequence Diagrams:** 1) Interaction fragments, 2) Lifelines for subsystems or groups of objects, 3) Continuations, 4) Interaction Overview Diagrams.  
+  **处理复杂性的4种方法：** 1）交互片段；2）代表子系统或对象组的生命线；3）延续（Continuations）；4）交互概览图。
+- **Guidelines for Drawing Sequence Diagrams:** Decide modelling level → Identify main elements → Consider alternative scenarios → Draw outline structure → Add detailed interactions → Check consistency with linked sequence diagrams → Check consistency with other UML diagrams (e.g., class diagram).  
+  **绘制顺序图的步骤指南：** 确定建模层级 → 识别主要元素 → 考虑备选场景 → 绘制轮廓结构 → 补充详细交互 → 检查与其他顺序图的一致性 → 检查与其他 UML 图（如类图）的一致性。
+
+#### Deep Dive 2: R-net Diagrams | 重点解析 2：R-net 图
+- Captures **all required responses to a single stimulus** as a chain of response operations performed by a system component.  
+  以系统组件执行的一连串响应操作，刻画**对单一刺激的全部必需响应**。
+- Includes **decision points** and conditional operations; one operation may generate stimuli for other R-nets.  
+  包含**决策点**和条件操作；一个操作可能会为其他 R-net 生成新的刺激。
+- Good for visualizing answers to **"WHAT IF?"** questions and required software reactions to environment events.  
+  非常适合可视化 **“如果……会怎样？（WHAT IF?）”** 问题的答案，以及软件对环境事件的必需反应。
+
+#### Integrating Multiple System Views & Pros/Cons | 多视图集成与优缺点
+- **Inter-view Consistency Rules:** Enforce compatibility across overlapping diagrams (similar to compiler static semantics like *"every used variable must be declared"*); usable as inspection checklists and enforceable by tools.  
+  **视图间一致性规则：** 确保存在重叠的图表之间彼此兼容（类似编译器的静态语义规则，如“变量必须先声明后使用”）；可用作审查清单并由工具强制检查。
+  - *Examples:* Every data item in a DFD flow/repository must be declared in the ERD; every state in a State Machine must correspond to a value of an attribute/relationship in the ERD.  
+    *示例：* DFD 数据流或存储中的每项数据都必须在 ERD 中声明；状态图中的每个状态都必须对应 ERD 中某属性或关系的取值。
+- **Pros:** Clear overview & structuring; easy to understand and communicate; supports surface-level tool analysis.  
+  **优点：** 提供清晰的全局概览和结构；易于理解和沟通；支持工具进行表层分析。
+- **Cons:** Language semantics may be vague; only surface-level aspects are formalized (not item properties); limited analysis; covers functional/structural aspects only → **formal specification is needed for mission-critical aspects**.  
+  **缺点：** 语言语义可能含糊；仅表层结构被形式化（元素属性未形式化）；分析能力有限；仅覆盖功能与结构方面 → **关键任务部分仍需要形式化规格说明**。
+
+---
+
+### 3.4 Formal Specification | 形式化规格说明
+
+#### Introduction, Adoption & Applicability | 简介、现状与适用场景
+- Formal specifications are expressed in **mathematical notation** with precisely defined vocabulary, syntax, and semantics to **prove that the system works**.  
+  形式化规格说明使用具有精确定义的词汇、语法和语义的**数学符号**来编写，以**证明系统能够正确运行**。
+- **Why it did NOT become mainstream:**  
+  **为何未成为主流开发技术：**
+  1. Other SE techniques (SQM, software testing, SRE) successfully improved quality.  
+     其他软件工程技术（如质量管理、软件测试、可靠性工程）已有效提升了系统质量。
+  2. Market changes made **time-to-market** more critical than ultra-low error counts.  
+     市场变化使得**上市时间（Time-to-market）**比极低的错误率更关键。
+  3. Limited scope: poorly suited for user interfaces and user interaction.  
+     适用范围有限：不适合处理用户界面和用户交互。
+  4. Hard to scale up to large systems.  
+     难以扩展到大型复杂系统。
+- **Best Applicability:** **Critical systems** where reducing faults is vital and **high system failure costs** must be avoided (cost-effective in high-stakes domains).  
+  **最佳适用领域：** **关键系统（Critical systems）**，即必须大幅减少故障、避免高昂系统失效代价的领域。
+
+#### Two Fundamental Approaches | 两种基本方法
+
+##### 1. Algebraic Approach | 代数方法
+- Describes a system in terms of **operations and their relationships**; particularly well-suited for specifying **sub-system interfaces** as abstract data types (**"sorts"**) or objects.  
+  通过**操作及其相互关系**来描述系统；特别适合将**子系统接口**定义为抽象数据类型（**"sort"**）或对象。
+- **Four Components of an Algebraic Specification:**  
+  **代数规格说明的四个组成部分：**
+  1. **Introduction:** Defines the `sort` (type name) and `imports` other specifications.  
+     **引言：** 定义类型名（`sort`）并声明引入（`imports`）的其他规格说明。
+  2. **Informal Description:** Informally describes the sort and its operations.  
+     **非形式化描述：** 用自然语言简述该类型及其操作。
+  3. **Signature:** Defines operation **syntax** (names, parameter types, and return types).  
+     **签名：** 定义操作的**语法**（名称、参数类型及返回类型）。
+  4. **Axioms:** Defines operation **semantics** (equations characterizing behavior).  
+     **公理：** 定义操作的**语义**（刻画行为的等式）。
+- **Types of Operations:**  
+  **操作类型：**
+  - **Constructor operations:** Create or modify entities of the type (e.g., `Create`, `Cons`, `Tail` for a `List`).  
+    **构造操作：** 创建或修改该类型的实体（例如列表的 `Create`、`Cons`、`Tail`）。
+  - **Inspection operations:** Evaluate/discover attributes of the type (e.g., `Head`, `Length`).  
+    **检查/查询操作：** 评估或获取该类型实体的属性（例如 `Head`、`Length`）。
+- **Rule of Thumb for Axioms:** Define an axiom for **each inspection operation over each primitive constructor operation** (non-primitive constructors like `Tail` are defined in terms of primitive ones like `Create` and `Cons`).  
+  **编写公理的经验法则：** 为**每个查询操作在每个基本构造操作上的行为**定义一条公理（非基本构造操作如 `Tail` 则通过基本构造操作 `Create` 和 `Cons` 来定义）。
+
+##### 2. Model-Based Approach (Z Notation) | 基于模型的方法（Z 表示法）
+- Specifies a system as a **state model** using mathematical constructs (sets, sequences); operations are defined by **modifications to the system's state**.  
+  使用数学结构（集合、序列等）构建**状态模型**来描述系统；操作通过**对系统状态的修改**来定义。
+- **Z Notation:** A mature model-based notation combining formal & informal descriptions; its basic building blocks are **schemas**.  
+  **Z 表示法：** 一种成熟的基于模型的表示法，结合了形式化与非形式化描述；其基本构建块是**模式（Schema）**。
+- **Structure of a Z Schema:**  
+  **Z 模式的结构：**
+  - **Name:** Schema identifier (e.g., `Container`, `InsulinPump`).  
+    **名称：** 模式标识符。
+  - **Signature:** Declares state variables and their types (e.g., `contents: N`, `capacity: N`).  
+    **签名：** 声明状态变量及其类型。
+  - **Predicate:** Defines **invariants** (conditions always true, e.g., `contents <= capacity`), pre-conditions, and post-conditions.  
+    **谓词：** 定义**不变量**（恒为真的条件，如 `contents <= capacity`）、前置条件和后置条件。
+- **Z Naming Conventions (Insulin Pump Example):**  
+  **Z 符号约定（以胰岛素泵为例）：**
+  - Names ending with **`?`** are **inputs** (e.g., `reading?`).  
+    以 **`?`** 结尾的变量表示**输入**。
+  - Names ending with **`!`** are **outputs** (e.g., `alarm!`, `pump!`, `display1!`, `display2!`).  
+    以 **`!`** 结尾的变量表示**输出**。
+  - **`x'`** represents the **value of `x` after an operation** (used in state-changing operation schemas like `RUN`).  
+    **`x'`** 表示**操作执行后 `x` 的新值**（用于如 `RUN` 等改变状态的模式中）。
+  - *Safety invariants* (e.g., single dose $\le 4$ units, cumulative dose $\le 25$ units, `dose <= capacity`) always apply automatically and do not need to be repeated in every operation schema.  
+    *安全不变量*（如单次剂量 $\le 4$ 单位、总剂量 $\le 25$ 单位）始终自动生效，无需在每个操作模式中重复书写。
+
+---
+
+## 4. Beyond Functional Requirements | 超越功能性需求
+
+### Specifying Quality Requirements (NFRs) | 编写质量需求（非功能需求）
+- Quality requirements must be **specific and measurable** in a good RD:  
+  在优秀的需求文档中，质量需求必须是**具体且可衡量的**：
+
+| Quality Attribute / 质量属性 | Example Specification (EN) | 示例说明 (中文) |
+| :--- | :--- | :--- |
+| **Availability (可用性)** | At least 95% available weekdays 6 AM–midnight; 99% between 3–5 PM. | 工作日早6点至午夜可用率 $\ge 95\%$；下午3–5点 $\ge 99\%$。 |
+| **Integrity (完整性)** | Confirm imported chemical structure represents a valid structure. | 确认导入的化学结构是有效的化学结构。 |
+| **Interoperability (互操作性)** | Import valid structures from ChemDraw ($\le$ v13.0) and MarvinSketch ($\le$ v5.0). | 支持从指定版本的第三方工具导入数据。 |
+| **Performance (性能)** | ATM withdrawal authorization shall take $\le 2.0$ seconds. | ATM 取款授权耗时不超过 2.0 秒。 |
+| **Security (安全性)** | Lock account after 4 consecutive failed logins within 5 minutes. | 5分钟内连续4次登录失败则锁定账户。 |
+| **Reliability (可靠性)** | No more than 5 out of 1,000 experimental runs lost due to software failures. | 每1000次实验中因软件故障丢失的不超过5次。 |
+| **Safety (安全/防护性)** | Terminate operation within 1 second if tank pressure exceeds 90% of max. | 若罐体压力超过最大值的90%，系统在1秒内终止操作。 |
+| **Efficiency (效率)** | At least 30% of CPU and memory unused at planned peak load. | 计划峰值负载下至少保留30%的 CPU 和内存余量。 |
+| **Reusability (可复用性)** | At least 30% of application architecture reused from approved reference architectures. | 至少30%的应用架构复用了经批准的参考架构。 |
+
+### Quality Attributes Trade-Off | 质量属性的权衡
+- Certain combinations of quality attributes have **inescapable trade-offs**; users and developers must prioritize which attributes matter most for a given project.  
+  某些质量属性组合存在**不可避免的权衡（Trade-off）**；用户和开发者必须决定哪些属性对当前项目最重要。
+- **Example:** Increasing **Security** often hurts **Performance** (extra layers of authentication, encryption, and malware scanning).  
+  **示例：** 提高**安全性**通常会降低**性能**（因为增加了多层身份认证、加密和恶意软件扫描）。
+
+---
+
+## 5. Guidelines for Writing Excellent Requirements | 编写优秀需求的指南
+
+### (i) System or User Perspective | 系统视角或用户视角
+- **System Perspective Template:**  
+  `[optional precondition] [optional trigger event] the system shall [expected system response]`  
+  **系统视角模板：** `[可选前置条件] [可选触发事件] 系统应当 [预期的系统响应]`  
+  - *Example:* If the requested chemical is found in the stockroom, the system shall display a list of all containers currently in the stockroom.  
+    *示例：* 如果在库存室中找到所需化学品，系统应当显示当前库存室中该化学品所有容器的列表。
+- **User Perspective Template:**  
+  `The [user class or actor name] shall be able to [do something] [to some objects] [qualifying conditions, response time, or quality statements]`  
+  **用户视角模板：** `[用户类别或角色] 应当能够 [对某对象] [执行某操作] [限定条件、响应时间或质量要求]`  
+  - *Example:* The Chemist shall be able to reorder any chemical he has ordered in the past by retrieving and editing the order details.  
+    *示例：* 化学家应当能够通过检索并编辑历史订单详情，重新订购其过去订购过的任何化学品。
+
+### (ii) Writing Style | 写作风格
+- Aim for **clarity and conciseness**; use the keyword **"shall"** and **active voice**.  
+  力求**清晰简洁**；使用关键字 **"shall"** 和**主动语态**。
+- Write **individual requirements**:  
+  编写**独立的需求**：
+  - Avoid **"and" & "or"** (they leave interpretation up to the reader).  
+    避免使用 **"and" 和 "or"**（会把解释权留给读者，导致歧义）。
+  - Avoid **"unless", "except" & "but"** (they indicate multiple requirements mixed together).  
+    避免使用 **"unless"、"except" 和 "but"**（这表明多条需求混在了一起）。
+
+### (iii) Level of Detail | 详细程度
+- Maintain **appropriate detail** and **consistent granularity** across requirements.  
+  在所有需求中保持**适当的详细程度**和**一致的粒度**。
+
+### (iv) Representation Techniques | 表示技术
+- Choose the most effective way to communicate each requirement to the intended audience (natural language, lists, tables, models, charts, mathematical formulas, photos, audio/video clips, etc.).  
+  针对目标受众选择最有效的表达方式（自然语言、列表、表格、模型、图表、数学公式、图片、音视频等）。
+
+### (v) & (vi) Avoiding Ambiguity & Incompleteness | 避免歧义与不完整
+- Continuously review requirements to eliminate **ambiguity** (multiple interpretations) and **incompleteness** (missing conditions, exceptions, or details).  
+  持续审查需求，消除**歧义性**（多种解读）和**不完整性**（遗漏条件、异常情况或关键细节）。
