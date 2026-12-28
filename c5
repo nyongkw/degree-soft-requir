@@ -1,0 +1,135 @@
+# Chapter 5: UI Design Guidelines & Principles
+# 第五章：用户界面设计指南与原则
+
+---
+
+## 1. Interaction Model | 交互模型
+
+- Interaction models help us understand the communication between the user and the system.  
+  交互模型帮助我们理解用户与系统之间的沟通方式。
+- Before we propose a design solution, we must articulate the problem.  
+  在提出设计解决方案之前，我们必须先清晰地阐述问题。
+
+### How Models Identify the Problem Space | 模型如何帮助识别问题空间
+- Identify what the problem is with the current interface.  
+  识别当前界面存在什么问题。
+- Understand what users find difficult.  
+  了解用户觉得哪些地方难以操作。
+- Determine what functionality users want.  
+  明确用户需要什么功能。
+- Check whether all users have the same requirements.  
+  确认所有用户是否具有相同的需求。
+
+---
+
+## 2. Donald Norman's Model (Execution–Evaluation Cycle) | 唐·诺曼模型（执行-评估周期）
+
+- The interactive cycle can be divided into two major phases: **execution** and **evaluation**.  
+  交互周期可以分为两大主要阶段：**执行（Execution）**和**评估（Evaluation）**。
+
+### Key Concepts | 核心关键词
+- **Goal:** What you want to achieve (e.g., invite a friend to lunch).  
+  **目标：** 你想要达成的目的（例如：邀请朋友吃午饭）。
+- **Intentions:** The chosen approach to achieve the goal (e.g., texting, voice call, or email).  
+  **意图：** 为实现目标而选择的方式（例如：发短信、打电话还是发邮件）。
+- **Actions:** The concrete steps performed (e.g., pick up a phone → unlock → ... → send the message).  
+  **行动：** 具体的操作步骤（例如：拿起手机 → 解锁 → …… → 发送消息）。
+- Goals do not specify particular actions, and goals and intentions do not have a one-to-one relationship.  
+  目标本身并不指定具体行动，而且目标与意图之间也不是一对一的关系。
+- For example, the goal "Delete text" can lead to an intention using the **Edit menu** or an intention using the **Delete key**, and each intention involves a sequence of actions.  
+  例如，“删除文本”这一目标可以通过使用**编辑菜单**或使用**删除键**这两种不同意图来实现，而每种意图都包含一系列具体动作。
+
+### The Seven Stages of Action | 行动的七个阶段
+1. **User establishes the goal** *(Goal)*  
+   **用户确立目标** *（目标）*
+2. **Formulates intention** *(Execution)*  
+   **形成意图** *（执行阶段）*
+3. **Specifies actions at interface** *(Execution)*  
+   **在界面上明确具体操作** *（执行阶段）*
+4. **Executes action** *(Execution)*  
+   **执行操作** *（执行阶段）*
+5. **Perceives system state** *(Evaluation)*  
+   **感知系统状态** *（评估阶段）*
+6. **Interprets system state** *(Evaluation)*  
+   **解释系统状态** *（评估阶段）*
+7. **Evaluates system state with respect to goal** *(Evaluation)*  
+   **对照目标评估系统状态** *（评估阶段）*
+
+### The Two Gulfs | 两大鸿沟
+- Some systems are harder to use than others because of two gulfs; in HCI, we aim to **reduce the gap** in these gulfs.  
+  有些系统比其他系统更难用，是因为存在两大鸿沟；在人机交互（HCI）中，我们的目标是**缩小这些鸿沟**。
+- **Gulf of Execution:** The user's formulation of action $\neq$ the action allowed by the system.  
+  **执行鸿沟：** 用户构想的操作 $\neq$ 系统允许的操作。
+- **Gulf of Evaluation:** The user's expectation of the system state $\neq$ the actual presentation of that state from the system (the distance between physical presentation and user expectation).  
+  **评估鸿沟：** 用户对系统状态的预期 $\neq$ 系统实际呈现的状态（即系统物理呈现与用户预期之间的差距）。
+
+### 7 Questions to Check if the Gulfs Are Bridged | 检验鸿沟是否已弥合的 7 个问题
+1. How easily can one determine the function of the device?  
+   用户能否轻松判断设备的功能？
+2. How easily can one tell what actions are possible?  
+   用户能否轻松看出可以执行哪些操作？
+3. How easily can one determine mapping from intention to physical movement?  
+   用户能否轻松建立从意图到物理动作的映射？
+4. How easily can one perform the action?  
+   用户能否轻松执行该操作？
+5. How easily can one tell what state the system is in?  
+   用户能否轻松了解系统当前处于什么状态？
+6. How easily can one determine mapping from system state to interpretation?  
+   用户能否轻松将系统状态映射到自身理解？
+7. How easily can one tell if the system is in the desired state?  
+   用户能否轻松判断系统是否已达到预期状态？
+
+---
+
+## 3. UI Design Guidelines & Principles | UI 设计指南与原则
+
+- UI design guidelines and principles can be used to **guide the design of UIs** and **evaluate UIs**.  
+  UI 设计指南与原则可用于**指导用户界面设计**以及**评估用户界面**。
+
+---
+
+## 4. Shneiderman's Eight Golden Rules | 施奈德曼八大黄金法则
+
+1. **Strive for consistency | 力求一致性**
+   - Consistent sequences of actions should be required in similar situations.  
+     在相似情境下应要求一致的操作顺序。
+   - Identical terminology should be used in prompts, menus, and help screens.  
+     在提示信息、菜单和帮助界面中应使用完全相同的术语。
+
+2. **Enable frequent users to use shortcuts | 为高频用户提供快捷方式**
+   - As frequency of use increases, users desire to reduce the number of interactions and increase the pace of interaction.  
+     随着使用频率的提高，用户希望减少交互次数并加快操作节奏。
+   - Abbreviations, function keys, hidden commands, and macro facilities (e.g., select & drag, macOS Shortcuts App) are very helpful to expert users.  
+     缩写、功能键、隐藏命令和宏功能（如框选拖拽、macOS 快捷指令 App）对熟练用户非常有帮助。
+
+3. **Offer informative feedback | 提供有信息量的反馈**
+   - For every operator action, there should be some system feedback, and feedback should be **immediate** to prevent the system from looking slow.  
+     用户的每一次操作都应有系统反馈，且反馈应当**即时**，以避免系统显得迟缓。
+   - **Frequent & minor actions:** Modest response (e.g., clicks/taps, loading, scrolling, icon changes, animations, icon badges).  
+     **高频/次要操作：** 给出适度反馈（例如点击反馈、加载提示、滚动、图标变化、动画、角标）。
+   - **Infrequent & major actions:** Substantial response (e.g., state or page changes, color changes, alert windows).  
+     **低频/重要操作：** 给出显著反馈（例如状态或页面切换、颜色变化、警告弹窗）。
+
+4. **Design dialogs to yield closure | 设计具有结束感的对话流程**
+   - Sequences of actions should be organized into groups with a **beginning, middle, and end**.  
+     操作序列应被组织成具有**开始、过程和结束**的完整分组。
+   - Informative feedback upon completion gives users satisfaction of accomplishment, relief, and a clear signal to move on (e.g., displaying a "Thank you" confirmation page after a purchase).  
+     任务完成时的明确反馈能给用户带来成就感与安心感，并提示可以进入下一步（例如下单完成后显示“感谢购买”确认页）。
+
+5. **Offer simple error handling | 提供简单的错误处理**
+   - If an error is made, the system should detect the error and offer simple, comprehensible mechanisms for handling it.  
+     一旦发生错误，系统应能够检测到错误，并提供简单、易懂的解决机制。
+
+6. **Permit easy reversal of actions | 允许轻松撤销操作**
+   - This feature relieves anxiety because users know errors can be undone, encouraging exploration of unfamiliar options.  
+     该功能可以缓解用户焦虑，因为用户知道错误可以撤销，从而鼓励他们探索不熟悉的功能选项。
+
+7. **Support internal locus of control | 支持内部控制感**
+   - Experienced operators strongly desire the sense that they are in charge of the system and that the system responds to their actions.  
+     有经验的用户强烈希望感受到自己是系统的掌控者，系统是在响应他们的操作。
+   - Design the system to make users the **initiators** of actions rather than the **responders** (avoid forcing unwanted updates or misleading subscription prompts).  
+     系统设计应让用户成为动作的**发起者**而非**被动响应者**（避免强制更新或误导性的订阅弹窗）。
+
+8. **Reduce short-term memory load | 减轻短期记忆负担**
+   - Human short-term memory limitations require displays to be kept simple and multiple-page displays to be consolidated (e.g., using **chunking** and **recognition rather than recall**).  
+     人类短期记忆的局限性要求界面保持简洁，并将多页内容合理整合（例如使用**组块化
