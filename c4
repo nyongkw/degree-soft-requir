@@ -1,255 +1,310 @@
-# Chapter 4: Users – Cognitive Capabilities
-# 第四章：用户——认知能力
+# Chapter 4: Requirements Evaluation
+# 第四章：需求评估
+
+> Source: Tsui, F., Karam, O., & Bernal, B. (2023). *Essentials of Software Engineering* (5th ed.). Jones & Bartlett Learning.  
+> 来源：Tsui, F., Karam, O., & Bernal, B. (2023).《软件工程基础》（第5版）.
 
 ---
 
-## 1. Understanding the User: Cognition | 理解用户：认知
+## 1. Overview & Objectives | 概述与学习目标
 
-- Interacting with technology is cognition.  
-  与技术交互的过程本质上就是认知过程。
-- We need to take into account the cognitive processes involved and the cognitive limitations of users.  
-  我们需要考虑其中涉及的认知过程以及用户的认知局限性。
+### Lesson Objectives | 学习目标
+- To understand the concept of Inconsistency Management.  
+  理解不一致性管理（Inconsistency Management）的概念。
+- To explain the activities involved in Risk Analysis and Risk Management.  
+  解释风险分析与风险管理中包含的各项活动。
+- To differentiate between qualitative and quantitative risk assessment techniques.  
+  区分定性（Qualitative）与定量（Quantitative）风险评估技术。
+- To evaluate alternative options for decision making.  
+  评估用于决策的备选方案。
+- To understand what Requirements Prioritization is.  
+  理解什么是需求优先级排序（Requirements Prioritization）。
 
-### Why Understand the User? | 为什么要理解用户？
-- Provide knowledge about what users can and cannot be expected to do.  
-  提供关于用户可以做到什么、不能指望他们做到什么的知识。
-- Identify and explain the nature and causes of problems users encounter.  
-  识别并解释用户所遇到问题的本质和原因。
-- Apply related theories, models, and methods that can lead to the design of better interactive products.  
-  应用相关理论、模型和方法，从而设计出更好的交互产品。
-
-### What is Cognition? | 什么是认知？
-- Cognition is a term used to describe the **interpretation** of information in the mind.  
-  认知是用来描述大脑对信息进行**解释/理解**的术语。
-- **Cognitive Process:** Receive Info (eyes, ears, touch, etc.) → **INTERPRET** → Plan an action → Execute the action.  
-  **认知流程：** 接收信息（视觉、听觉、触觉等）→ **解释信息** → 计划行动 → 执行行动。
-- Cognition is a set of faculties that allow the human mind to process inputs from the external world to determine action in the external world.  
-  认知是一组能力，使人类大脑能够处理来自外部世界的输入，从而决定在外部世界中的行动。
-
-### Core Cognitive Aspects | 核心认知方面
-1. **Attention** *(Most relevant to interaction design)*  
-   **注意力** *（与交互设计最相关）*
-2. **Perception and recognition** *(Most relevant to interaction design)*  
-   **感知与识别** *（与交互设计最相关）*
-3. **Memory** *(Most relevant to interaction design)*  
-   **记忆** *（与交互设计最相关）*
-4. Reading, speaking, and listening  
-   阅读、说话和倾听
-5. Problem-solving, planning, reasoning, decision-making, and learning  
-   解决问题、规划、推理、决策和学习
+### Introduction to Requirements Evaluation | 需求评估简介
+- **Position in RE Process:** Elicitation & Analysis (Chap. 2–3) → **Evaluation (Chap. 4)** → Specification & Documentation (Chap. 5).  
+  **在需求工程流程中的位置：** 需求获取与分析（第2–3章）→ **需求评估（第4章）** → 规格说明与文档化（第5章）。
+- Requirements evaluation is a **negotiation-based decision-making** process involving four core activities:  
+  需求评估是一个**基于协商的决策过程**，包含四项核心活动：
+  1. Identification and resolution of inconsistencies.  
+     识别并解决不一致性。
+  2. Identification, assessment, and resolution of system risks.  
+     识别、评估并解决系统风险。
+  3. Comparison of alternative options and selection of preferred ones.  
+     比较备选方案并选择最优方案。
+  4. Requirements prioritization.  
+     需求优先级排序。
 
 ---
 
-## 2. Attention | 注意力
+## 2. Inconsistency Management | 不一致性管理
 
-- Attention allows us to focus on information that is relevant to what we are doing (involves audio and/or visual senses).  
-  注意力使我们能够专注于与当前任务相关的信息（涉及听觉和/或视觉感官）。
-- Information at the interface should be structured to capture users' attention, e.g., using perceptual boundaries (windows), colour, reverse video, sound, and flashing lights.  
-  界面上的信息应当经过结构化设计以吸引用户的注意力，例如使用感知边界（窗口）、颜色、反色显示、声音和闪烁灯光。
+### Why Inconsistencies Occur & Must Be Resolved | 为何会出现且必须解决不一致性
+- Inconsistencies are highly frequent in RE due to:  
+  在需求工程中，不一致性非常频繁，原因包括：
+  - **Inter-viewpoints:** Different stakeholders have different focuses and concerns (e.g., Sales Department vs. Inventory Department).  
+    **视角间冲突（跨利益相关者）：** 不同利益相关者有不同的关注点（例如销售部门与库存部门）。
+  - **Intra-viewpoint:** Conflicting quality requirements within the same perspective (e.g., Usability vs. Security, Performance vs. Safety).  
+    **视角内冲突：** 同一视角下相互冲突的质量需求（例如易用性与安全性、性能与防护性）。
+- **Why resolve them?** Because **anything may be developed** from inconsistent specifications (logically, a contradiction implies anything).  
+  **为何必须解决？** 因为从不一致的需求规格中**可能会开发出任何意想不到的错误系统**。
 
-### Tullis (1987) Experiment | Tullis (1987) 实验
-- Tullis (1987) tested how fast users could find a hotel double-room price on two different screen designs.  
-  Tullis（1987）测试了用户在两种不同屏幕设计中查找酒店双人间价格的速度。
-- **1st screen (unstructured/cluttered):** Took an average of **5.5 seconds** to search.  
-  **第一个屏幕（无结构/杂乱）：** 平均需要 **5.5 秒** 才能找到。
-- **2nd screen (structured/grouped):** Took an average of **3.2 seconds** to search.  
-  **第二个屏幕（结构化/分组清晰）：** 平均只需 **3.2 秒** 即可找到。
-- **Why?** Clear grouping, spacing, and alignment allow users to scan and locate relevant information much faster.  
-  **原因：** 清晰的分组、间距和对齐方式能让用户更快地扫视并定位到相关信息。
+### Five Types of Inconsistency in RE | 需求工程中的五种不一致性类型
 
-### Design Guidelines for Attention | 注意力设计指南
-- Make information noticeable when it needs attending.  
-  在需要用户关注时，让信息足够显眼。
-- Use techniques that make things stand out like colour, ordering, spacing, underlining, sequencing, and animation.  
-  使用能让内容脱颖而出的技巧，如颜色、排序、间距、下划线、顺序排列和动画。
-- Avoid cluttering the interface (e.g., clean designs like Google.com or DuckDuckGo.com).  
-  避免界面杂乱无章（例如 Google.com 或 DuckDuckGo.com 的简洁设计）。
-- Menu choices and information displayed on screen should be arranged in a pleasing and/or **logical way**.  
-  屏幕上显示的菜单选项和信息应以美观且/或**符合逻辑的方式**排列。
-- Alignment and layout are also important (e.g., right-aligned numbers make it much easier to compare and find the biggest figure in a column).  
-  对齐和布局同样重要（例如，右对齐的数字能让人更轻松地比较并找出某一列中的最大数值）。
+| Type / 类型 | Definition (EN) | 定义 (中文) | Example / 示例 |
+| :--- | :--- | :--- | :--- |
+| **Terminology Clash**<br>术语冲突 | Same concept named differently in different statements. | 同一概念在不同陈述中使用了不同名称。 | "Participating" & "Attending" a meeting.<br>“参与会议”与“出席会议”。 |
+| **Designation Clash**<br>指称冲突 | Same name used for different concepts in different statements. | 不同概念在不同陈述中使用了相同名称。 | "Participant" meaning attending the full meeting vs. partial meeting.<br>“参与者”既指全程参加，又指部分参加。 |
+| **Structure Clash**<br>结构冲突 | Same concept structured differently in different statements. | 同一概念在不同陈述中采用了不同的数据结构/格式。 | "Latest return date" as a time point (`FRI, 5pm`) vs. a time interval (`FRI`).<br>“最迟归还日期”表示为时间点（周五下午5点）或时间段（周五全天）。 |
+| **Strong Conflict**<br>强冲突 | Statements cannot be satisfied together (logically inconsistent: $S$ and $\neg S$). | 两条陈述在逻辑上完全互斥，无法同时满足（$S$ 与非 $S$）。 | "Participant constraints may not be disclosed to anyone" vs. "The meeting initiator should know participant constraints."<br>“参会者时间限制不得向任何人透露” vs “会议发起人应知晓参会者时间限制”。 |
+| **Weak Conflict (Divergence)**<br>弱冲突（分歧） | Statements cannot be satisfied together under some **boundary condition $B$** (potential conflict; **much more frequent** in RE). | 在特定**边界条件 $B$** 下无法同时满足（潜在冲突；在需求工程中**更常见**）。 | Staff: "Return borrowed copies within $X$ weeks" vs. Patron: "Keep borrowed copies as long as needed." ($B$: patron needs a book for $> X$ weeks).<br>馆员要求 $X$ 周内归还 vs 读者希望按需借阅（边界条件 $B$：读者需要借阅超过 $X$ 周）。 |
 
----
+### Handling Inconsistencies | 处理不一致性
+- **Terminology, designation, and structure clashes:** Resolved through an **agreed glossary of terms**.  
+  **术语、指称和结构冲突：** 通过制定各方达成一致的**术语表（Glossary）**来解决。
+- **Weak and strong conflicts:** Harder to resolve because they have deeper causes:  
+  **弱冲突和强冲突：** 更难解决，因为背后有更深层的原因：
+  - Often rooted in stakeholders' personal objectives → must be handled at the **root level** and propagated down to the requirements level.  
+    往往源于利益相关者的个人目标 → 必须在**根源层面**解决，并向下传递到需求层面。
+  - Inherent to non-functional concerns (e.g., performance vs. safety, confidentiality vs. awareness) → requires exploring **preferred trade-offs** (e.g., Boehm et al.'s spiral, negotiation-based reconciliation of win conditions).  
+    某些非功能需求天生冲突 → 需要探索**最佳权衡方案**（例如 Boehm 等人提出的基于螺旋式协商的“双赢条件”调和法）。
 
-## 3. Perception | 感知
-
-- Perception is the ability to see, hear, or become aware of something through the senses.  
-  感知是通过感官去看见、听见或意识到事物的能力。
-- The obvious implication is to design representations that are readily perceivable (e.g., clear text, distinguishable icons).  
-  其直接的设计启示是：设计易于感知的信息呈现方式（例如清晰的文字、易于区分的图标）。
-
-### Design Guidelines for Perception | 感知设计指南
-- Representations of information need to be designed to be perceptible and recognizable.  
-  信息的呈现方式必须设计得易于感知且易于识别。
-- Icons and other graphical representations should enable users to readily distinguish their meaning (e.g., recognizable "Share" icons).  
-  图标和其他图形表示应让用户能够轻松分辨其含义（例如易于辨认的“分享”图标）。
-- Bordering and spacing are effective visual ways of grouping information.  
-  边框和间距是对信息进行视觉分组的有效方式。
-- Text should be legible and distinguishable from the background.  
-  文字应当清晰易读，并与背景有明显区分。
-- Ensure sufficient **contrast** between the foreground (text) and the background.  
-  确保前景（文字）与背景之间有足够的**对比度**。
-- Contrast is the difference between the light emitted from the foreground and the light emitted from the background.  
-  对比度是指前景发出的光与背景发出的光之间的差异。
-- Stick to the same type of font, because too many different types of fonts mixed together on a screen can lead to a jumbled effect.  
-  坚持使用同一种类型的字体，因为在一个屏幕上混用过多不同字体会导致杂乱无章的效果。
-
----
-
-## 4. Gestalt Laws of Perception | 格式塔感知定律
-
-- The mind understands external stimuli as a **whole** rather than the sum of their parts.  
-  大脑将外部刺激理解为一个**整体**，而不仅仅是各个部分的总和。
-- In other words, the whole (a picture, a car) carries a different and altogether greater meaning than its individual components (paint, canvas, brush; or tire, paint, metal).  
-  换句话说，整体（一幅画、一辆车）所承载的意义与各个独立组件（颜料、画布、画笔；或轮胎、油漆、金属）不同，且远大于部分之和。
-- In viewing the "whole," a cognitive process takes place—the mind makes a leap from comprehending the parts to realizing the whole.  
-  在观察“整体”时会发生一种认知过程——大脑会从理解局部跃迁到领悟整体。
-- *Note: Gestalt laws are not limited to the 4 laws below.*  
-  *注：格式塔定律不仅限于以下 4 条。*
-
-### 4.1 Proximity | 接近性
-- Objects appearing close together in space or time tend to be perceived together.  
-  在空间或时间上彼此靠近的物体，往往会被感知为一个整体。
-- If your intent is that items in a UI are to be "read" as grouped, place them in close proximity.  
-  如果你希望用户界面中的某些元素被“解读”为同一组，就把它们放在彼此靠近的位置。
-- If items are not intended to be grouped, allow enough space between them.  
-  如果某些元素不打算归为一组，就要在它们之间留出足够的间距。
-
-### 4.2 Continuity | 连续性
-- We perceive smooth, continuous patterns as one rather than disjoint and interrupted ones.  
-  我们倾向于将平滑、连续的图案感知为一个整体，而不是断裂和中断的部分。
-- Our mind fills in missing segments automatically, completing an incomplete form.  
-  我们的大脑会自动填补缺失的片段，补全不完整的形状。
-- Eyes can easily and naturally follow elements arranged along a continuous line, so those elements are perceived as a unit.  
-  眼睛可以轻松自然地跟随沿连续线条排列的元素，因此这些元素会被感知为一个单元。
-- Elements that follow each other either logically or temporally are perceived as a unit as well.  
-  在逻辑上或时间上依次衔接的元素，同样会被感知为一个单元。
-
-### 4.3 Similarity | 相似性
-- Elements that appear similar are perceived as one unit.  
-  外观相似的元素会被感知为一个整体单元。
-- Elements with the same color or shape are perceived to belong together.  
-  具有相同颜色或形状的元素会被认为属于同一组。
-- It is useful to group elements together that belong to one category.  
-  这一原则非常适合用来将属于同一类别的元素归类在一起。
-
-### 4.4 Figure-Ground | 图形-背景（图底关系）
-- The whole is greater than the sum of its parts.  
-  整体大于部分之和。
-- Our mind separates the visual field into the **foreground (figure)** and the **background (ground)**.  
-  我们的大脑会将视觉区域划分为**前景（图形）**和**背景（底色）**。
+### Managing Conflicts: A Systematic Process | 系统化的冲突管理流程
+1. **Step 1: Identify Overlapping Statements**  
+   **第一步：识别重叠陈述**
+   - Overlap (referencing common terms or phenomena) is the precondition for conflicting statements (e.g., gathering meeting constraints & determining schedules).  
+     重叠（引用了共同的术语或现象）是产生冲突的前提条件。
+2. **Step 2: Detect Conflicts & Document Them**  
+   **第二步：检测冲突并记录**
+   - Can be done **informally** (using heuristics such as checking information vs. confidentiality reqs, or increasing vs. decreasing quantities; using conflict patterns) or **formally**.  
+     可以采用**非形式化**方法（利用启发式规则，如检查信息公开与保密需求、增减同一指标的需求，或使用冲突模式）或**形式化**方法检测。
+   - All detected conflicts must be documented.  
+     所有检测到的冲突都必须记录在案。
+3. **Step 3: Generate Conflict Resolutions**  
+   **第三步：生成冲突解决方案**
+   - Explore multiple candidate resolutions first, then compare and agree on the most preferred one using elicitation techniques (interviews, group sessions) and **conflict resolution tactics**:  
+     先探索多个候选方案，再借助需求获取技术（访谈、小组讨论）及以下**五种冲突解决策略**进行比较和选择：
+     - **Avoid boundary condition:** E.g., *"Keep copies of highly needed books unborrowable."*  
+       **避免边界条件：** 例如“将高需求图书设为不可外借”。
+     - **Restore conflicting statements:** E.g., *"Copy returned within X weeks and then borrowed again."*  
+       **恢复冲突陈述：** 例如“在 X 周内归还后可重新借阅”。
+     - **Weaken conflicting statements:** E.g., *"Copy returned within X weeks unless explicit permission."*  
+       **弱化冲突陈述：** 例如“除非获得明确许可，否则须在 X 周内归还”。
+     - **Drop lower-priority statements.**  
+       **放弃低优先级的需求陈述。**
+     - **Specialize conflict source or target:** E.g., *"Book loan status known by staff users only."*  
+       **特化冲突源或目标：** 例如“图书借阅状态仅对工作人员可见”。
+4. **Step 4: Evaluate Conflicts & Select Resolution**  
+   **第四步：评估并选择解决方案**
+   - Selection criteria: contribution to critical non-functional requirements (NFRs) and contribution to resolving other conflicts and risks.  
+     评估标准：对关键非功能需求的贡献，以及对解决其他冲突和风险的贡献。
+- **Is the process over after Step 4?** **It depends / No** — conflict management is iterative and may need to be repeated due to errors, incompleteness, or new conflicts introduced by changing business requirements.  
+  **第四步完成后流程就结束了吗？** **视情况而定 / 并非如此**——冲突管理是迭代的，若出现错误、遗漏或业务环境变化引入新需求，就需要重新执行该流程。
 
 ---
 
-## 5. Memory | 记忆
+## 3. Risk Analysis & Risk Management | 风险分析与风险管理
 
-- Overtaxing a user's memory can lead to **inefficiency, anxiety, and stress**.  
-  让用户的记忆负担过重会导致**效率低下、焦虑和压力**。
-- Remembering things involves retrieving stored knowledge in the human brain.  
-  记忆事物涉及从人脑中检索已存储的知识。
+### What is a Risk? | 什么是风险？
+- A risk is an **uncertain factor** whose occurrence may result in a **loss of satisfaction** of a corresponding objective (e.g., a passenger forcing doors open while a train is moving).  
+  风险是一种**不确定因素**，一旦发生，可能导致相应目标的**满足度受损**（例如乘客在列车行驶时强行扒门）。
+- A risk has a **likelihood of occurrence** and one or more **undesirable consequences**.  
+  每个风险都包含**发生概率**以及一个或多个**不良后果**。
+- Each consequence has its own **conditional likelihood** (if the risk occurs — not to be confused with risk likelihood) and **severity** (degree of loss of objective satisfaction).  
+  每个后果都有各自的**条件发生概率**（在风险发生的前提下，切勿与风险本身的发生概率混淆）和**严重程度**（目标受损的程度）。
 
-### 3 Types of Human Memory | 人类记忆的三种类型
+### Types of RE Risk | 需求工程风险的类型
+- **Product-related risks:** Negative impact on functional or non-functional objectives of the system, leading to failure to deliver services or quality (e.g., failure to generate monthly sales report, security threats, safety hazards).  
+  **产品相关风险：** 对系统功能或非功能目标产生负面影响，导致无法提供服务或达不到质量要求（如月度销售报表生成失败、安全威胁、防护隐患）。
+- **Process-related risks:** Negative impact on development objectives, leading to delayed delivery or cost overruns (e.g., personnel turnover).  
+  **过程相关风险：** 对开发目标产生负面影响，导致交付延期或成本超支（如人员流失）。
 
-1. **Sensory Memory (SM) | 感觉记忆**
-   - An area of conscious memory that deals with information from the senses (eyes, ears, nose, haptic channel, etc.).  
-     处理来自各种感官（视觉、听觉、嗅觉、触觉通道等）信息的意识记忆区域。
+### Risk Management Cycle | 风险管理周期
+- Risk management is **iterative** (Identify → Assess → Control); poor risk management is a major cause of software failure.  
+  风险管理是**迭代的**（识别 → 评估 → 控制）；糟糕的风险管理是软件失败的主要原因。
 
-2. **Short-Term Memory / Working Memory (STM/WM) | 短期记忆 / 工作记忆**
-   - Holds **limited information** ($7 \pm 2$ chunks/pieces of information) for a very short period of time (George Miller, 1956).  
-     在极短时间内保存**有限信息**（$7 \pm 2$ 个组块/信息单元）（George Miller, 1956）。
-   - Information stored in STM can be **accessed rapidly**, but it also **decays (is lost) rapidly**.  
-     存储在短期记忆中的信息可以**快速提取**，但也会**迅速衰退（遗忘）**。
+---
 
-3. **Long-Term Memory (LTM) | 长期记忆**
-   - Information is stored and can be retrieved over **very long periods of time**.  
-     信息被长期存储，并且可以在**很长一段时间内**被检索提取。
-   - The capacity of LTM is **infinite**, but **time is needed** to retrieve info, and it can become **less accessible** after a long period of time.  
-     长期记忆的容量是**无限的**，但检索信息**需要时间**，且经过很长时间后可能会变得**难以提取**。
+### 3.1 Risk Identification Techniques | 风险识别技术
 
-### Comparison: STM vs. LTM | 短期记忆与长期记忆对比
+1. **Risk Checklists | 风险检查清单**
+   - Instantiate common risk categories to project specifics:  
+     将常见风险类别具体化到当前项目中：
+     - *Product-related:* Info inaccuracy, unavailability, unusability, poor response time, poor peak throughput.  
+       *产品相关：* 信息不准确、不可用、不易用、响应时间差、峰值吞吐量低。
+     - *Process-related (Boehm's Top 10 Risks, 1989):* Requirements volatility, personnel shortfalls, dependencies on external sources, unrealistic schedules/budgets.  
+       *过程相关（Boehm 1989 十大风险）：* 需求频繁变更、人员短缺、外部依赖、不切实际的进度/预算。
 
-| Feature / 特征 | Short-Term Memory (STM) / 短期记忆 | Long-Term Memory (LTM) / 长期记忆 |
+2. **Component Inspection | 组件检查**
+   - Review every component of the system-to-be (human, hardware devices, software components, DB) by asking: *Can it fail? How? Why? What are the possible consequences?*  
+     逐一审查待建系统的每个组件（人员、硬件、软件、数据库）：*它会失效吗？如何失效？为何失效？可能造成什么后果？*
+   - Inspecting finer-grained components yields more accurate analysis (e.g., acceleration controller, doors controller, track sensors).  
+     对更细粒度的组件进行检查可以得到更准确的分析结果。
+
+3. **Risk Trees | 风险树**
+   - A more systematic technique for component inspection using a tree structure to causally link failures, causes, and consequences (called **fault trees** in safety and **threat trees** in security).  
+     一种更系统化的组件检查技术，用树状结构建立故障、原因与后果的因果关联（安全领域称**故障树**，信息安全领域称**威胁树**）。
+   - **Logical Nodes:**  
+     **逻辑节点：**
+     - **AND-node:** All child nodes must occur for the parent node to occur.  
+       **与节点（AND）：** 所有子节点必须同时发生，父节点才会发生。
+     - **OR-node:** Only one child node needs to occur for the parent node to occur.  
+       **或节点（OR）：** 只需任意一个子节点发生，父节点就会发生。
+   - **Guidewords (Heuristic Failure Identification):**  
+     **引导词（启发式故障识别）：**
+     - `NO` (something is missing / 缺失), `MORE` (more than expected / 多于预期), `LESS` (fewer than expected / 少于预期), `BEFORE` (occurs earlier / 过早发生), `AFTER` (occurs later / 过晚发生).
+   - **Cut Set & Cut-Set Tree (CST) | 割集与割集树：**
+     - **Cut set** of a risk tree (RT): The set of **minimal AND-combinations** of RT's leaf nodes sufficient to cause the RT's root node.  
+       **割集（Cut set）：** 足以导致风险树根节点发生的、叶节点的**最小“与”组合**的集合。
+     - **Derivation of CST:** Start with RT's top logical node → if current node is an **OR-node**, expand into separate alternative child nodes → if **AND-node**, expand into a single aggregation of conjoined child nodes → terminate when all leaf nodes are aggregations of RT leaf nodes.  
+       **割集树推导规则：** 从顶层逻辑节点开始 → 遇到 **OR 节点**则展开为多个独立分支 → 遇到 **AND 节点**则合并为一个组合节点 → 当所有叶节点都仅由原树叶节点的组合构成时终止。
+
+4. **Using Elicitation Techniques | 使用需求获取技术**
+   - Scenarios using **"WHAT IF"** questions (interactions not occurring, occurring too late, or occurring under wrong conditions), knowledge reuse from similar systems, and focused group sessions.  
+     通过 **“如果……会怎样（WHAT IF）”** 场景提问（交互未发生、发生太晚或在错误条件下发生）、复用类似系统的经验以及召开专题小组会议。
+
+---
+
+### 3.2 Risk Assessment | 风险评估
+
+- **Goal:** Assess risk likelihood, consequence likelihood, and severity in order to prioritize and control high-priority risks.  
+  **目标：** 评估风险发生概率、后果概率及严重程度，以便控制高优先级风险。
+
+| Aspect / 维度 | Qualitative Risk Assessment (定性评估) | Quantitative Risk Assessment (定量评估) |
 | :--- | :--- | :--- |
-| **Capacity / 容量** | Limited ($7 \pm 2$ chunks) / 有限（$7 \pm 2$ 个组块） | Infinite / 无限 |
-| **Access Speed / 提取速度** | Rapid / 快速 | Slower (Time is needed) / 较慢（需要时间） |
-| **Duration / 持续时间** | Decays rapidly / 迅速遗忘 | Very long periods (may become less accessible) / 极长时间（可能变难提取） |
-
-- Any system that requires users to recall information from LTM will slow them down.  
-  任何要求用户从长期记忆中回忆信息的系统，都会拖慢他们的操作速度。
-
-### Recognition vs. Recall | 识别 vs. 回忆
-- **Recall:** Command-based interfaces (CLI) require users to recall a name or command.  
-  **回忆：** 基于命令行的界面（CLI）要求用户凭记忆回想起名称或命令。
-- **Recognition:** GUIs provide visually-based options (e.g., web browsers showing lists of visited URLs, song titles) that support recognition memory.  
-  **识别：** 图形用户界面（GUI）提供基于视觉的选项（例如浏览器显示访问过的网址列表、歌曲名称），支持识别记忆。
-- People don't remember everything; **context** (where, when) is important in affecting memory.  
-  人们不可能记住所有事情；**情境/上下文**（地点、时间）对记忆有重要影响。
-- People are very good at remembering visual cues, recognize things much better than recalling them, and usually remember images better than words (**GUI > CLI**).  
-  人们非常擅长记住视觉线索，识别事物的能力远强于回忆，且通常对图像的记忆优于文字（**GUI > CLI**）。
-
-### Design for Memory | 针对记忆的设计原则
-
-#### A. Recognition | 促进识别
-- Help users' memories with simple procedures to complete tasks.  
-  通过简单的操作流程完成任务，减轻用户的记忆负担。
-- Design interfaces that promote **recognition rather than recall**.  
-  设计能够促进**识别而非回忆**的界面。
-- Provide users with a variety of ways of encoding digital information to help them remember where they stored it (e.g., categories, colour, flagging, time stamping).  
-  为用户提供多种数字信息编码方式，帮助他们记住存储位置（例如分类、颜色、标记、时间戳）。
-
-#### B. Chunking (George Miller, 1956) | 组块化
-- More can be remembered if the items can be chunked.  
-  如果信息项目能够被“组块化”，人们就能记住更多内容。
-- Chunking means **grouping** together pieces of information into sections so that they form one item to be remembered.  
-  组块化是指将零散的信息片段**分组**成若干区块，使其作为一个整体单元被记住。
-- Ideal when specific information must be memorized for later use (e.g., grouping phone numbers or credit card digits).  
-  当特定信息必须被记住以供后续使用时，这种方法最为理想（例如将电话号码或信用卡号分段）。
+| **Method / 方法** | Uses qualitative levels: Likelihood (`very likely`, `likely`, `possible`, `unlikely`) and Severity (`catastrophic`, `severe`, `high`, `moderate`) in a table.<br>使用定性等级表（发生可能性等级 × 严重程度等级）。 | Uses numerical estimates: Likelihood ($0.0$ to $1.0$ or intervals) and Severity (scale $1$ to $10$).<br>使用数值估算：概率（$0\sim1$ 或区间）和严重度（$1\sim10$ 分）。 |
+| **Formula / 公式** | Comparison/prioritization based on severity levels.<br>依据严重程度等级进行比较和排序。 | $\text{Exposure}(r) = \sum_{c} \text{Likelihood}(c) \times \text{Severity}(c)$<br>按风险暴露值（Exposure）加权排序。 |
+| **Pros / 优点** | Easy to use.<br>简单易用。 | Finer-grained than qualitative assessment.<br>比定性评估更精细。 |
+| **Cons / 缺点** | Coarse-grained, subjective estimates; consequence likelihood is not considered.<br>粒度粗糙、估算主观、未考虑后果发生概率。 | Estimates can still be inaccurate & subjective (must be elicited from domain experts or accumulated experimental data).<br>数值估算仍可能不准确且主观（需依靠领域专家或历史实验数据）。 |
 
 ---
 
-## 6. Mental Models & Metaphors | 心智模型与隐喻
+### 3.3 Risk Control & Documentation | 风险控制与文档化
 
-### Mental Model | 心智模型
-- People have mental models of how things work (e.g., how a car starts, how an ATM works, how a computer boots).  
-  人们对事物的运作方式都有自己的心智模型（例如汽车如何启动、ATM 如何运作、电脑如何开机）。
-- It allows people to make predictions about how things will work.  
-  它使人们能够预测事物将如何运作。
-- Users develop an understanding of a system through learning and using it.  
-  用户通过学习和使用系统来建立对系统的理解。
-- Knowledge in a mental model includes: **how to use the system** (what to do next) and **what to do with unfamiliar systems or unexpected situations** (how the system works).  
-  心智模型中的知识包括：**如何使用系统**（下一步做什么）以及**面对不熟悉的系统或意外情况时该怎么办**（系统如何运作）。
-- People make inferences using mental models of how to carry out tasks, especially with unfamiliar systems.  
-  人们会利用心智模型来推断如何执行任务，尤其是在面对不熟悉的系统时。
+- **Goal of Risk Control:** Reduce high-exposure risks through **cost-effective countermeasures**, which yield new or adapted requirements.  
+  **风险控制目标：** 通过**具成本效益的对策（Countermeasures）**降低高暴露风险，从而产生新的或修订后的需求。
 
-#### Design Goals & Limitations for Mental Models | 心智模型的设计目标与局限
-- **Goal 1:** Make the system conform to users' mental models.  
-  **目标 1：** 让系统符合用户的心智模型。
-- **Goal 2:** Improve users' mental models so that they more accurately reflect your system.  
-  **目标 2：** 改善用户的心智模型，使其更准确地反映你的系统。
-- **Limitation (Rogers, Rutherford & Bibby, 1992):** The biggest limitation is capturing and validating mental models, because they are built "on-the-fly," and asking a subject about their mental model can modify the model itself.  
-  **局限性（Rogers 等, 1992）：** 最大的局限在于难以捕捉和验证心智模型，因为它们是“即时构建”的，而且询问受试者关于其心智模型的问题本身就会改变该模型。
+#### Exploring Countermeasures | 探索应对策略
+- Use elicitation techniques (interviews, group sessions), reuse known countermeasures (e.g., Boehm 1989: *simulation* for poor performance, *prototyping/task analysis* for poor usability, *cost models* for unrealistic budgets/schedules), and apply **five risk reduction tactics**:  
+  利用需求获取技术、复用经典对策（如用仿真解决性能差、用原型解决易用性差、用成本模型解决预算不合理），并采用以下**五种风险降低策略**：
+  1. **Reduce risk likelihood:** E.g., *"Prompts for driver reaction regularly generated by software."*  
+     **降低风险发生概率：** 例如“软件定期生成提示以确认司机反应”。
+  2. **Avoid risk:** Ensure the risk may never occur (e.g., *"Doors may be opened by software-controlled actuators only"*).  
+     **规避风险：** 确保风险绝不发生（例如“车门只能由软件控制的执行器打开”）。
+  3. **Reduce consequence likelihood:** E.g., *"Alarm generated in case of door opening while train moving."*  
+     **降低后果发生概率：** 例如“列车行驶时若车门打开则触发警报”。
+  4. **Avoid risk consequence:** Ensure the consequence may never occur (e.g., *"No collision in case of inaccurate speed/position estimates"*).  
+     **规避风险后果：** 确保不良后果绝不发生（例如“即使速度/位置估算不准也不发生碰撞”）。
+  5. **Mitigate risk consequence:** Reduce severity of consequences (e.g., *"Waiting passengers informed of train delays"*).  
+     **减轻风险后果：** 降低后果的严重程度（例如“及时通知候车乘客列车延误信息”）。
 
-### Design for Mental Model: Metaphors (Transfer Effect) | 隐喻（迁移效应）
-- Metaphors are used in HCI to describe unfamiliar concepts or systems (like a computer) in terms of familiar elements (like files and folders).  
-  在人机交互（HCI）中，隐喻用于借助熟悉的元素（如文件和文件夹）来描述不熟悉的概念或系统（如计算机）。
+#### Selecting Preferred Countermeasures | 选择最优对策
+- Evaluation criteria: contribution to critical NFRs, contribution to resolving other risks, and **cost-effectiveness**.  
+  评估标准：对关键非功能需求的贡献、对解决其他风险的贡献以及**成本效益**。
+- **Risk-Reduction Leverage (RRL):** Measures cost-effectiveness; select countermeasures with the **highest RRLs**:  
+  **风险降低杠杆（RRL）：** 衡量成本效益，应优先选择 **RRL 最高**的对策：
+  $$\text{RRL}(r, cm) = \frac{\text{Exp}(r) - \text{Exp}(r \mid cm)}{\text{Cost}(cm)}$$
+  - $\text{Exp}(r)$: Initial exposure of risk $r$. （风险 $r$ 的初始暴露值。）
+  - $\text{Exp}(r \mid cm)$: New exposure of $r$ if countermeasure $cm$ is selected. （采用对策 $cm$ 后风险 $r$ 的新暴露值。）
 
-#### Limitations of Metaphors | 隐喻的局限性
-- **Poor scalability:** Metaphors don't scale very well; a metaphor that works well for a simple process often fails as the process grows in size or complexity (e.g., too many file icons become too clumsy to use effectively).  
-  **扩展性差：** 隐喻不易扩展；在简单程序中运行良好的隐喻，往往会随着流程规模或复杂度的增加而失效（例如文件图标过多时会变得非常笨拙、难以高效使用）。
-- **Misleading:** Sometimes a metaphor can be ambiguous or misleading (e.g., an airplane icon—does it mean "check flight arrival information" or "make airline reservations"?).  
-  **具有误导性：** 有时隐喻会含糊不清或产生误导（例如一个飞机图标——它代表“查询航班到达信息”还是“预订机票”？）。
-- **Cultural mismatch:** If the user doesn't have the same cultural background as the designer, it is easy for metaphors to fail.  
-  **文化差异：** 如果用户与设计师不具备相同的文化背景，隐喻就很容易失效。
+#### Risk Documentation | 风险文档化
+- Document each risk to explain *why* countermeasure requirements exist and to support system evolution.  
+  记录每个风险，以解释为何引入这些对策需求，并支持后续系统演化。
+- Must include: conditions/events for occurrence, estimated likelihood, possible causes & consequences, likelihood & severity of each consequence, identified countermeasures + RRLs, selected countermeasures, and annotated risk tree.  
+  必须包含：触发条件/事件、估计概率、可能原因与后果、各后果的概率与严重度、候选对策及 RRL、最终选定对策以及带注释的风险树。
 
 ---
 
-## 7. Cultural Association | 文化联想
+## 4. DDP: Quantitative Risk Management for RE | DDP：需求工程的定量风险管理
 
-- Colors and symbols carry different meanings across cultures (e.g., commonly Red = danger, Green = good to go, but associations vary worldwide).  
-  颜色和符号在不同文化中承载着不同含义（例如通常红色代表危险、绿色代表通行，但全球各地的文化联想并不一致）。
+- **DDP (Defect Detection Prevention):** A quantitative technique and tool developed at **NASA** [Feather, 2003] to support Identify–Assess–Control cycles.  
+  **DDP（缺陷检测与预防）：** 由 **NASA** 开发的定量技术与工具，用于支持“识别-评估-控制”循环。
 
-| Example / 例子 | Culture A / 文化 A | Culture B / 文化 B |
-| :--- | :--- | :--- |
-| **Light Switches / 电灯开关** | **America:** Down is OFF / **美国：** 向下为关 | **Britain:** Down is ON / **英国：** 向下为开 |
-| **White Colour / 白色** | **China:** Funeral / **中国：** 葬礼 | **America:** Wedding / **美国：** 婚礼 |
-| **Stock Market Colours / 股市颜色** | **China:** Red = Up, Green = Down / **中国：** 红涨绿跌 | **America:** Green = Up, Red = Down / **美国：** 绿涨红跌 |
+### Step 1: Elaborate the Impact Matrix | 第一步：构建影响矩阵
+- A risk-consequence table built with domain experts to prioritize risks by critical impact and highlight the most risk-driving objectives.  
+  与领域专家共同构建风险-后果表，用于按关键影响对风险排序，并找出受风险影响最大的目标。
+- $\text{Impact}(r, obj) \in [0, 1]$: Estimated loss of satisfaction of objective $obj$ caused by risk $r$ ($0$ = no loss, $1$ = total loss).  
+  $\text{Impact}(r, obj)$ 表示风险 $r$ 对目标 $obj$ 造成的满足度损失（$0$ 为无损失，$1$ 为完全损失）。
+- **Criticality of risk $r$ (Last row):**  
+  **风险 $r$ 的关键度（末行）：**
+  $$\text{Criticality}(r) = \text{Likelihood}(r) \times \sum_{obj} \big(\text{Impact}(r, obj) \times \text{Weight}(obj)\big)$$
+- **Loss of objective $obj$ (Last column):**  
+  **目标 $obj$ 的预期损失（末列）：**
+  $$\text{Loss}(obj) = \text{Weight}(obj) \times \sum_{r} \big(\text{Impact}(r, obj) \times \text{Likelihood}(r)\big)$$
+
+### Step 2: Elaborate the Effectiveness Matrix | 第二步：构建有效性矩阵
+- A risk-countermeasure table estimating risk reduction by alternative countermeasures and highlighting the most globally effective ones.  
+  构建风险-对策表，估算各备选对策对风险的削减效果，找出全局最有效的对策。
+- $\text{Reduction}(cm, r) \in [0, 1]$: Estimated reduction of risk $r$ if countermeasure $cm$ is applied ($0$ = no reduction, $1$ = risk elimination).  
+  $\text{Reduction}(cm, r)$ 表示采用对策 $cm$ 后对风险 $r$ 的削减比例（$0$ 为无效果，$1$ 为彻底消除）。
+- **Combined Reduction of risk $r$ (Last row):**  
+  **风险 $r$ 的综合削减率（末行）：**
+  $$\text{combinedReduction}(r) = 1 - \prod_{cm} \big(1 - \text{Reduction}(cm, r)\big)$$
+- **Overall Effect of countermeasure $cm$ (Last column):**  
+  **对策 $cm$ 的综合效果（末列）：**
+  $$\text{overallEffect}(cm) = \sum_{r} \big(\text{Reduction}(cm, r) \times \text{Criticality}(r)\big)$$
+
+### Step 3: Determine Optimal Balance (Risk Reduction vs. Cost) | 第三步：确定风险削减与成本的最佳平衡
+- Estimate the cost of each countermeasure with domain experts; DDP visualizes **risk balance charts** (residual impact on all objectives) to find optimal combinations of countermeasures under cost constraints.  
+  与领域专家估算每项对策的成本；DDP 可视化**风险平衡图**（各目标的残余影响），在成本约束下找出最优对策组合。
+
+---
+
+## 5. Evaluating Alternative Options for Decision Making | 评估决策备选方案
+
+- The RE process raises multiple types of alternatives: ways to satisfy an objective, responsibility assignments among components, conflict resolutions, and risk countermeasures.  
+  需求工程中会产生多种备选方案：实现目标的不同方式、组件间的职责分配、冲突解决方案以及风险应对对策。
+- **Process:** Agree on evaluation criteria (e.g., contribution to NFRs) → compare options according to criteria → select the best option.  
+  **评估流程：** 就评估标准达成一致（如对非功能需求的贡献）→ 按标准比较各方案 → 选择最优方案。
+
+### Qualitative Reasoning | 定性推理
+- Determines the qualitative contribution of each option to important NFRs using four levels: **very positively (`++`)**, **positively (`+`)**, **negatively (`-`)**, and **very negatively (`--`)**.  
+  用四个定性等级评估每个方案对重要非功能需求的贡献：**非常积极（`++`）**、**积极（`+`）**、**消极（`-`）**、**非常消极（`--`）**。
+
+### Quantitative Reasoning | 定量推理
+- Builds a **weighted matrix** to estimate the score of each option on each weighted criterion and select the option with the highest overall score.  
+  构建**加权矩阵**，估算每个方案在各项加权标准上的得分，并选择总分最高的方案。
+- $\text{Score}(opt, crit) \in [0, 1]$: Estimated percentage score where $Y/100$ means *"criterion satisfied in $Y\%$ of cases."*  
+  $\text{Score}(opt, crit)$ 表示方案在某标准上的满足百分比（$Y/100$ 表示在 $Y\%$ 的情况下满足该标准）。
+- **Total Score of option $opt$ (Last row):**  
+  **方案 $opt$ 的总分（末行）：**
+  $$\text{totalScore}(opt) = \sum_{crit} \big(\text{Score}(opt, crit) \times \text{Weight}(crit)\big)$$
+
+---
+
+## 6. Requirements Prioritization | 需求优先级排序
+
+### Why Prioritize Requirements? | 为何要进行需求优先级排序？
+- Elicited and evaluated requirements must be assigned priorities for:  
+  已获取并评估的需求必须分配优先级，原因包括：
+  - Conflict resolution.  
+    解决冲突。
+  - Resource limitations (budget, personnel, schedules).  
+    资源限制（预算、人员、进度）。
+  - Incremental development.  
+    增量式开发。
+  - Replanning due to unexpected problems.  
+    因突发问题重新规划。
+- **Warning:** Ranking too early (at elicitation time) can be subjective, leading to inadequate and inconsistent results.  
+  **注意：** 在需求获取阶段过早排序往往过于主观，容易导致结果不充分且前后不一致。
+
+### Five Principles for Effective Prioritization | 有效优先级排序的五大原则
+1. **Ordered levels of equal priority, in small number** (e.g., High / Medium / Low).  
+   **划分少量有序的同级优先级层次**（如高/中/低）。
+2. **Qualitative & relative levels** (e.g., "higher than").  
+   **采用定性和相对的级别**（如“高于……”）。
+3. **Comparable requirements:** Same granularity and same abstraction level.  
+   **需求具有可比性：** 处于相同的粒度和抽象层次。
+4. **Independent requirements:** Requirements are not mutually dependent (one can be kept while another is dropped).  
+   **需求相互独立：** 彼此无强依赖关系（可保留其中一个而舍弃另一个）。
+5. **Agreed by key players** (stakeholders).  
+   **获得关键利益相关者的共识。**
+
+### Value–Cost Prioritization | 价值-成本优先级排序法
+- A systematic technique that meets Principles (1)–(3) through three steps:  
+  一种满足上述第（1）至（3）条原则的系统化方法，分为三步：
+  1. Estimate the **relative contribution** of each requirement to the project's **value**.  
+     估算每条需求对项目**价值**的相对贡献。
+  2. Estimate the **relative contribution** of each requirement to the project's **cost**.  
+     估算每条需求对项目**成本**的相对贡献。
+  3. **Plot** the contributions on a **value–cost diagram** to see which priority level each requirement fits according to the value–cost trade-off.  
+     将结果绘制在**价值-成本坐标图**上，根据价值与成本的权衡确定每条需求的优先级。
