@@ -132,4 +132,103 @@
 
 8. **Reduce short-term memory load | 减轻短期记忆负担**
    - Human short-term memory limitations require displays to be kept simple and multiple-page displays to be consolidated (e.g., using **chunking** and **recognition rather than recall**).  
-     人类短期记忆的局限性要求界面保持简洁，并将多页内容合理整合（例如使用**组块化
+     人类短期记忆的局限性要求界面保持简洁，并将多页内容合理整合（例如使用**组块化**以及**识别优于回忆**的原则）。
+
+---
+
+## 5. Norman's Design Principles | 诺曼设计原则
+
+1. **Visibility | 可见性**
+   - Refers to the visibility of functions and clear controls or information.  
+     指功能的可见性以及清晰的控件和信息呈现。
+   - The more visible functions are, the more likely users will know what to do next; when functions are "out of sight," they are harder to find and use.  
+     功能越可见，用户就越容易知道下一步该做什么；当功能被“隐藏在视线之外”时，就更难被发现和使用。
+
+2. **Feedback | 反馈**
+   - Sending back information about what action has been done and what has been accomplished (using sound, highlighting, animation, or combinations).  
+     向用户回传已完成的操作及其结果的信息（通过声音、高亮、动画或它们的组合）。
+
+3. **Constraints | 约束**
+   - Restricting the kind of user interaction that can take place at a given moment.  
+     限制在特定时刻可以发生的用户交互类型。
+   - Prevents invalid data from being entered and invalid actions from being performed.  
+     防止用户输入无效数据或执行无效操作。
+
+4. **Mapping | 映射**
+   - Refers to the relationship between controls and their effects in the world (e.g., arranging stove knobs to visually match the layout of the burners).  
+     指控件与其在现实/系统中产生的效果之间的关系（例如将炉灶旋钮的排列方式与炉头位置一一对应）。
+
+5. **Consistency | 一致性**
+   - Designing interfaces to have similar operations and use similar elements for achieving similar tasks to enhance learnability.  
+     设计界面时让相似的任务采用相似的操作和相似的元素，以提高易学性。
+
+6. **Affordance | 可供性（功能可见性）**
+   - An attribute of an object that allows people to know how to use it (includes physical affordance and **visual affordance** for virtual UI objects like buttons and sliders).  
+     物体的某种属性，使人们一眼就知道如何使用它（包括物理可供性，以及虚拟界面元素如按钮、滑块的**视觉可供性**）。
+
+### Industry UI Design Guidelines | 主流行业 UI 设计指南
+- **Google Material Design Guidelines:** `https://material.io/guidelines/#`  
+  **Google Material Design 指南**
+- **Apple iOS Human Interface Guidelines:** `https://developer.apple.com/ios/human-interface-guidelines/overview/design-principles/`  
+  **苹果 iOS 人机界面指南**
+- **Microsoft Windows Design Guidelines:** `https://developer.microsoft.com/en-us/windows/apps/design`  
+  **微软 Windows 设计指南**
+
+---
+
+## 6. Techniques to Draw the User's Attention | 吸引用户注意力的技巧
+
+| Technique / 技巧 | Usage & Notes (EN) | 用法与注意事项 (中文) |
+| :--- | :--- | :--- |
+| **Blinking / Flashing** | Draws attention; use for **urgent messages only**; not suitable for long messages (hard to read); annoying if used frequently. | 吸引注意力；**仅用于紧急消息**；不适合长文本（难以阅读）；频繁使用会令人烦躁。 |
+| **Bold** | Effective way to make something stand out (e.g., screen/report titles & captions). | 让内容脱颖而出的有效方式（例如页面/报告标题和说明文字）。 |
+| **Underlining** | Simple way to make a text object stand out; **use sparingly** because it reduces legibility. | 突出文本的简单方式；**应谨慎使用**，因为它会降低文字可读性。 |
+| **Sound** | Usually for error messages (e.g., "beep"); can be annoying, so users should have a **turn-off option**. | 通常用于错误提示（如“嘀”声）；可能令人反感，因此必须提供**关闭选项**。 |
+| **Colour** | Use a colour that stands out from the rest of the system. | 使用与系统其余部分形成对比的颜色。 |
+
+### Effective Uses of Colour | 颜色的有效用途
+- Highlight differences between information.  
+  突出显示信息之间的差异。
+- Group information.  
+  对信息进行分组。
+- Code simple messages (e.g., error messages).  
+  编码简单消息（例如错误提示）。
+- Draw attention and indicate status.  
+  吸引注意力并指示状态。
+
+### Human Expectations of Colour | 人类对颜色的普遍预期
+- **Red:** Stop, fire, hot, danger.  
+  **红色：** 停止、火、热、危险。
+- **Yellow:** Caution, slow, desert.  
+  **黄色：** 警告、减速、沙漠。
+- **Green:** Go, OK, clear, vegetation, safe.  
+  **绿色：** 通行、正常、清除、植被、安全。
+- **Blue:** Cold, water, calm, sky, neutral.  
+  **蓝色：** 寒冷、水、平静、天空、中性。
+
+---
+
+## 7. Errors: Slips vs. Mistakes | 错误类型：失误（Slip）vs. 认知错误（Mistake）
+
+| Type / 类型 | Definition / 定义 | Examples / 例子 | Solution / 解决方法 |
+| :--- | :--- | :--- | :--- |
+| **Slip (失误)** | User understands the system & goal and formulates the right action, **but executes an incorrect action** (occurs at the **Execution** stage).<br>用户理解系统和目标，也制定了正确方案，但**执行了错误的动作**（发生在**执行**阶段）。 | Choosing "Quit" instead of the command next to it; closing a window when intending to resize it.<br>想点旁边的命令却误点了“退出”；想调整窗口大小却误点了关闭。 | **Better interface design:**<br>1. Provide adequate separation between selectable elements.<br>2. Minimize typing by using menus.<br>3. Provide clear feedback on the system's current state.<br>**改进界面设计：** 1) 拉开可选元素的间距；2) 用菜单减少打字；3) 提供清晰的系统状态反馈。 |
+| **Mistake (错误/认知偏差)** | An incorrect action is taken based on an **incorrect decision**—the user may not even have the right intention (occurs at the **Goal/Intention** stage).<br>基于**错误决策**而采取的错误行动——用户甚至可能没有正确的意图（发生在**目标/意图**阶段）。 | Using MS Word to design a name card.<br>用 MS Word 来设计名片。 | **Better understanding of the system:** Improve conceptual models, clarity, and guidance.<br>**加深对系统的理解：** 改善概念模型、界面清晰度与引导说明。 |
+
+- *Further reading:* `https://www.nngroup.com/articles/user-mistakes/`  
+  *延伸阅读：Nielsen Norman Group 关于用户错误的文章。*
+
+---
+
+## 8. Error Messages Design (Nielsen, 2001) | 错误提示信息设计（Nielsen, 2001）
+
+- **Explicit:** Clearly indicate that something has gone wrong.  
+  **明确（Explicit）：** 清楚地指出出了问题。
+- **Human-Readable:** Expressed clearly in plain language using words, phrases, and concepts familiar to the user rather than system-specific terms.  
+  **通俗易懂（Human-Readable）：** 用用户熟悉的日常语言、词汇和概念清晰表达，而不是晦涩的系统术语。
+- **Polite:** Phrased in a way that doesn't blame users or imply that they are stupid or doing something wrong.  
+  **礼貌（Polite）：** 措辞温和，不指责用户，也不暗示用户愚蠢或做错了事。
+- **Precise:** Describe the exact problem, rather than vague generalities.  
+  **精准（Precise）：** 描述确切的问题所在，而不是含糊笼统的泛泛之谈。
+- **Constructive:** Provide advice on how to fix the problem.  
+  **具有建设性（Constructive）：** 提供如何解决该问题的具体建议。
